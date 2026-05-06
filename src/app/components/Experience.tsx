@@ -1,0 +1,158 @@
+import { motion } from "motion/react"
+import { Briefcase, GraduationCap } from "lucide-react"
+
+export function Experience() {
+  const experiences = [
+    {
+      type: "work",
+      title: "Stage Data Science",
+      organization: "Algerie Télécom",
+      period: "septembre 2025 - octobre 2025",
+      description: "Développement de modèles de classification pour la détection de la résiliation client. Implémentation de workflow ML complet en suivant la méthodologie CRISP-DM.",
+      achievements: [
+        "Manipulation, Analyse et prétraitement d'un Dataset de plus de 52k client.",
+        "Développement d'un système prédictif atteignant 88,2% d'accuracy avec XGBoost.",
+        "Dévelopement d'un outils de prise de décision avec Streamlit.",
+      ],
+      skills: ["Python", "Scikit-learn", "TensorFlow", "Streamlit", "Matplotlib"],
+    },
+  ]
+
+  const education = [
+    {
+      degree: "Master en Science des Données et IA",
+      institution: "Ecole Nationale supérieur d'informatique (ESI)",
+      period: "2022 - 2027",
+      details: "Spécialisation en Système Intélligent et données",
+      courses: ["Deep Learning", "NLP", "Computer Vision", "Big Data Analytics", "Optimization"],
+    },
+    {
+      degree: "Baccalauriat scientifique",
+      institution: "Lycée Raid Nahnah, Alger",
+      period: "2021",
+      details: "Mention excellent",
+      courses: [],
+    },
+  ]
+
+  return (
+    <section className="py-24 px-4 bg-gray-50 dark:bg-gray-900" id="experience">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+            Parcours Professionnel
+          </h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-12">
+          {/* Experience */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white flex items-center gap-2">
+              <Briefcase className="w-6 h-6" />
+              Expérience
+            </h3>
+            <div className="space-y-8">
+              {experiences.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative pl-8 border-l-2 border-blue-600"
+                >
+                  <div className="absolute -left-[9px] top-0 w-4 h-4 bg-blue-600 rounded-full" />
+
+                  <div className="mb-2">
+                    <h4 className="text-xl font-semibold text-gray-900 dark:text-white">
+                      {exp.title}
+                    </h4>
+                    <div className="text-blue-600 dark:text-blue-400 font-medium">
+                      {exp.organization}
+                    </div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400 font-mono">
+                      {exp.period}
+                    </div>
+                  </div>
+
+                  <p className="text-gray-600 dark:text-gray-400 mb-3">
+                    {exp.description}
+                  </p>
+
+                  <ul className="space-y-1 mb-4">
+                    {exp.achievements.map((achievement, i) => (
+                      <li key={i} className="text-sm text-gray-600 dark:text-gray-400 flex items-start">
+                        <span className="text-blue-600 mr-2">▸</span>
+                        {achievement}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2">
+                    {exp.skills.map((skill, i) => (
+                      <span
+                        key={i}
+                        className="px-2 py-1 text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded font-mono"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Education */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white flex items-center gap-2">
+              <GraduationCap className="w-6 h-6" />
+              Formation
+            </h3>
+            <div className="space-y-8">
+              {education.map((edu, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6"
+                >
+                  <h4 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                    {edu.degree}
+                  </h4>
+                  <div className="text-blue-600 dark:text-blue-400 font-medium mb-1">
+                    {edu.institution}
+                  </div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400 font-mono mb-3">
+                    {edu.period}
+                  </div>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                    {edu.details}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {edu.courses.map((course, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full"
+                      >
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
