@@ -56,8 +56,8 @@ export function CTA() {
               <div className="text-sm text-blue-100">Temps de Réponse</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-1">FR/EN</div>
-              <div className="text-sm text-blue-100">Bilingue</div>
+              <div className="text-3xl font-bold text-white mb-1">AR/FR/EN</div>
+              <div className="text-sm text-blue-100">Trilingue</div>
             </div>
           </div>
         </motion.div>

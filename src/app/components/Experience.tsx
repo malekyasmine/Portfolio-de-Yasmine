@@ -16,15 +16,28 @@ export function Experience() {
       ],
       skills: ["Python", "Scikit-learn", "TensorFlow", "Streamlit", "Matplotlib"],
     },
+    {
+  type: "work",
+  title: "Stage de recherche en IA (systeme agentique)",
+  organization: "Argonne National Laboratory",
+  period: "septembre 2026 - juin 2027",
+  description: "Conception d'un système de mémoire persistante pour des agents IA collaboratifs afin d'améliorer leur apprentissage, leur continuité et leur capacité à reprendre des workflows scientifiques de longue durée.",
+  achievements: [
+    "Développement d'une mémoire partagée intégrant persistance et récupération de contexte.",
+    "Exploitation de la provenance pour analyser les expériences et détecter les résultats non fiables.",
+    "Intégration et expérimentation sur un framework multi-agents de conception moléculaire."
+  ],
+  skills: ["Python", "AI Agents", "LangGraph", "Redis", "Docker", "LLMs"],
+},
   ]
 
   const education = [
     {
-      degree: "Master en Science des Données et IA",
+      degree: "Master et Ingenieur d'état en informatique",
       institution: "Ecole Nationale supérieur d'informatique (ESI)",
       period: "2022 - 2027",
       details: "Spécialisation en Système Intélligent et données",
-      courses: ["Deep Learning", "NLP", "Computer Vision", "Big Data Analytics", "Optimization"],
+      courses: ["Software engineering","AI automation","Deep Learning", "Computer Vision", "Optimization"],
     },
     {
       degree: "Baccalauriat scientifique",

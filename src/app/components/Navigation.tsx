@@ -46,7 +46,7 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <a href="#hero" className="font-bold text-xl text-gray-900 dark:text-white font-mono">
-            &lt;MALEK-YASMINE PORTFOLIO-WEB/&gt;
+            
           </a>
 
           <div className="hidden md:flex items-center gap-1">

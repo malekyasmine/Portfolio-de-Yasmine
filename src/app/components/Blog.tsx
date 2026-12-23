@@ -10,14 +10,16 @@ export function Blog() {
       readTime: "6 min",
       category: "HPC",
       image: "gradient-1",
+      link: "https://drive.google.com/file/d/1hM5xSWYRDTNy4XZ6lwajRByg67Jdbkp-/view?usp=sharing"
     },
     {
       title: "CNN : Recherche d'Architecture Hardware-Aware",
       excerpt: "Implémentation d'une approche hybride à base de population pour l'optimisation multi-objectif (MOO). Application au benchmark NAS-Bench-201",
-      date: "3 Juin 2026 (en cours)",
+      date: "3 Juin 2026",
       readTime: "8 min",
       category: "HW-NAS",
       image: "gradient-2",
+      link: "https://drive.google.com/file/d/1KmtIpSypDl9UdToJW95gT3qK8E0r9zxC/view?usp=sharing"
     },
     {
       title: "GCP: Résolution du problème de coloration de graphes",
@@ -26,6 +28,7 @@ export function Blog() {
       readTime: "",
       category: "GCP",
       image: "gradient-3",
+      link: "https://drive.google.com/file/d/1sH4PzxdYNocqkZCmxbeupzJFSCTjEuza/view?usp=sharing"
     },
   ]
 
@@ -89,7 +92,7 @@ export function Blog() {
                   {post.excerpt}
                 </p>
 
-                <a href="https://drive.google.com/file/d/1hM5xSWYRDTNy4XZ6lwajRByg67Jdbkp-/view?usp=sharing" className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium text-sm group-hover:gap-3 transition-all"
+                <a href={post.link} className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium text-sm group-hover:gap-3 transition-all"
                 target="_blank"
   rel="noopener noreferrer">
                   Lire l'article
