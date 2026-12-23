@@ -60,7 +60,7 @@ export function Hero() {
             <div className="neon-portrait relative">
               <img
                 src={portrait}
-                alt="Portrait de Yasmine"
+                alt="Portrait de démonstration"
                 className="w-auto h-[24rem] md:h-[30rem] lg:h-[34rem] max-w-full object-contain"
               />
             </div>
