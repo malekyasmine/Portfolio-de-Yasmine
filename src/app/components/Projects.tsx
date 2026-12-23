@@ -137,6 +137,7 @@ function Tags({ tags }: { tags: string[] }) {
 }
 
 export function Projects() {
+  const [activeCategory, setActiveCategory] = useState(categories[0])
   const [selected, setSelected] = useState<Project | null>(null)
   const [open, setOpen] = useState(false)
 
@@ -153,7 +154,7 @@ export function Projects() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
             Projets Sélectionnés
@@ -161,59 +162,71 @@ export function Projects() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="space-y-16">
-          {categories.map(({ name, icon: Icon, projects }) => (
-            <div key={name}>
-              <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white flex items-center gap-2">
-                <Icon className="w-6 h-6" />
-                {name}
+        <div className="flex flex-wrap gap-3 mb-10" role="group" aria-label="Filtrer les projets par catégorie">
+          {categories.map((category) => {
+            const Icon = category.icon
+            const isActive = category === activeCategory
+            return (
+              <button
+                key={category.name}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-lg border font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-blue-600 border-blue-600 text-white"
+                    : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 dark:hover:border-blue-500"
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+                {category.name}
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {activeCategory.projects.map((project, index) => (
+            <motion.div
+              key={project.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="group flex flex-col p-6 md:p-8 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+            >
+              <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                {project.title}
               </h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                {project.description}
+              </p>
+              <Tags tags={project.tags} />
 
-              <div className="grid md:grid-cols-2 gap-6">
-                {projects.map((project, index) => (
-                  <motion.div
-                    key={project.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group flex flex-col p-6 md:p-8 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+              <div className="flex justify-end gap-3 mt-auto pt-6">
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Code source de ${project.title} sur GitHub`}
+                    className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
                   >
-                    <h4 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                      {project.description}
-                    </p>
-                    <Tags tags={project.tags} />
-
-                    <div className="flex justify-end gap-3 mt-auto pt-6">
-                      {project.link && (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Code source de ${project.title} sur GitHub`}
-                          className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
-                        >
-                          <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => showDetails(project)}
-                        aria-haspopup="dialog"
-                        aria-label={`Détails de ${project.title}`}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
-                      >
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
-                        <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                      </button>
-                    </div>
-                  </motion.div>
-                ))}
+                    <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => showDetails(project)}
+                  aria-haspopup="dialog"
+                  aria-label={`Détails de ${project.title}`}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
+                >
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
+                  <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                </button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
