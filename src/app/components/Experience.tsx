@@ -5,6 +5,19 @@ export function Experience() {
   const experiences = [
     {
       type: "work",
+      title: "Stage de recherche en IA (systeme agentique)",
+      organization: "Argonne National Laboratory",
+      period: "septembre 2026 - juin 2027",
+      description: "Conception d'un système de mémoire persistante pour des agents IA collaboratifs afin d'améliorer leur apprentissage, leur continuité et leur capacité à reprendre des workflows scientifiques de longue durée.",
+      achievements: [
+        "Développement d'une mémoire partagée intégrant persistance et récupération de contexte.",
+        "Exploitation de la provenance pour analyser les expériences et détecter les résultats non fiables.",
+        "Intégration et expérimentation sur un framework multi-agents de conception moléculaire."
+      ],
+      skills: ["Python", "AI Agents", "LangGraph", "Redis", "Docker", "LLMs"],
+    },
+    {
+      type: "work",
       title: "Stage Data Science",
       organization: "Algerie Télécom",
       period: "septembre 2025 - octobre 2025",
@@ -16,19 +29,6 @@ export function Experience() {
       ],
       skills: ["Python", "Scikit-learn", "TensorFlow", "Streamlit", "Matplotlib"],
     },
-    {
-  type: "work",
-  title: "Stage de recherche en IA (systeme agentique)",
-  organization: "Argonne National Laboratory",
-  period: "septembre 2026 - juin 2027",
-  description: "Conception d'un système de mémoire persistante pour des agents IA collaboratifs afin d'améliorer leur apprentissage, leur continuité et leur capacité à reprendre des workflows scientifiques de longue durée.",
-  achievements: [
-    "Développement d'une mémoire partagée intégrant persistance et récupération de contexte.",
-    "Exploitation de la provenance pour analyser les expériences et détecter les résultats non fiables.",
-    "Intégration et expérimentation sur un framework multi-agents de conception moléculaire."
-  ],
-  skills: ["Python", "AI Agents", "LangGraph", "Redis", "Docker", "LLMs"],
-},
   ]
 
   const education = [

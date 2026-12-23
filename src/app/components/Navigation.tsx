@@ -43,7 +43,7 @@ export function Navigation() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 py-4">
+      <div className="max-w-7xl mx-auto px-4 md:pr-20 py-4">
         <div className="flex items-center justify-between">
           <a href="#hero" className="font-bold text-xl text-gray-900 dark:text-white font-mono">
             
