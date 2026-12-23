@@ -16,6 +16,8 @@ type Project = {
   highlights: string[]
   tags: string[]
   link?: string
+  /** Projet pas encore réalisé : affiche le badge « À venir ». */
+  upcoming?: boolean
 }
 
 const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = [
@@ -37,6 +39,21 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
         ],
         tags: ["Python", "LangGraph", "Academy", "Redis", "Flowcept", "Docker"],
         link: "https://github.com/LinaDiaf/GAIED/tree/feature/pgmem-v4",
+      },
+      {
+        title: "Assistant RAG et automatisation IA",
+        upcoming: true,
+        description:
+          "Assistant IA qui répondra aux questions à partir de documents internes et automatisera le traitement des demandes reçues par e-mail.",
+        details:
+          "Ce projet combinera un système RAG et un workflow d'automatisation. Chaque demande sera classée par un agent, qui cherchera les informations utiles dans une base documentaire, puis préparera une réponse avec ses sources, à valider par une personne.",
+        highlights: [
+          "Indexation automatique des nouveaux documents : extraction, découpage et embeddings.",
+          "Recherche hybride par mots-clés et par similarité, avec citation des sources.",
+          "Agent de tri des demandes et de rédaction de réponses, avec validation humaine.",
+          "Évaluation de la qualité des réponses et de la fidélité aux documents.",
+        ],
+        tags: ["Python", "LangGraph", "RAG", "n8n", "PostgreSQL", "FastAPI", "Docker"],
       },
       {
         title: "Prédiction de churn (Algérie Télécom)",
@@ -106,7 +123,7 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
         link: "https://github.com/Projet-IGL",
       },
       {
-        title: "VEL",
+        title: "E-commerce",
         description:
           "Site de vente en ligne de vêtements pour femme, du catalogue jusqu'à la commande.",
         details:
@@ -136,6 +153,14 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
     ],
   },
 ]
+
+function UpcomingBadge() {
+  return (
+    <span className="self-start px-3 py-1 text-xs font-medium rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+      À venir
+    </span>
+  )
+}
 
 function Tags({ tags }: { tags: string[] }) {
   return (
@@ -214,6 +239,11 @@ export function Projects() {
               <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 {project.title}
               </h3>
+              {project.upcoming && (
+                <div className="flex mb-3">
+                  <UpcomingBadge />
+                </div>
+              )}
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
                 {project.description}
               </p>
@@ -254,13 +284,16 @@ export function Projects() {
               <DialogTitle className="pr-8 text-2xl leading-tight font-bold text-gray-900 dark:text-white">
                 {selected.title}
               </DialogTitle>
+              {selected.upcoming && <UpcomingBadge />}
               <DialogDescription className="text-base leading-relaxed text-gray-600 dark:text-gray-400">
                 {selected.details}
               </DialogDescription>
             </DialogHeader>
 
             <div>
-              <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">Points clés</h4>
+              <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">
+                {selected.upcoming ? "Fonctionnalités prévues" : "Points clés"}
+              </h4>
               <ul className="space-y-2">
                 {selected.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start text-gray-600 dark:text-gray-400">
@@ -272,7 +305,9 @@ export function Projects() {
             </div>
 
             <div>
-              <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">Technologies</h4>
+              <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">
+                {selected.upcoming ? "Technologies envisagées" : "Technologies"}
+              </h4>
               <Tags tags={selected.tags} />
             </div>
 
