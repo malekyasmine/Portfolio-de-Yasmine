@@ -3,38 +3,28 @@ import { motion } from "motion/react"
 export function Skills() {
   const skillCategories = [
     {
-      category: "Machine Learning",
-      skills: [
-        "Scikit-learn",
-        "TensorFlow",
-        "PyTorch",
-      ],
+      category: "Agents IA & LLM",
+      skills: ["LangGraph", "Systèmes multi-agents", "LLM", "Embeddings", "Recherche hybride"],
     },
     {
-      category: "Deep Learning",
-      skills: [
-        "CNN",
-        "NLP",
-        "Transformers",
-      ],
+      category: "Machine Learning & Deep Learning",
+      skills: ["Scikit-learn", "XGBoost", "TensorFlow", "Keras", "PyTorch", "Transformers", "CNN", "NLP"],
     },
     {
-      category: "Data Engineering",
-      skills: [
-        "Python",
-        "SQL",
-        "R",
-      ],
+      category: "Données & Visualisation",
+      skills: ["Pandas", "NumPy", "PostgreSQL", "Power BI", "D3.js", "Matplotlib", "Streamlit"],
     },
     {
-      category: "Tools & Frameworks",
-      skills: [
-        "Jupyter",
-        "Docker",
-        "Git/GitHub",
-        "LangGraph",
-        "Redis",
-      ],
+      category: "Développement Web",
+      skills: ["React", "Angular", "Tailwind CSS", "Vite", "HTML", "CSS"],
+    },
+    {
+      category: "Langages",
+      skills: ["Python", "SQL", "JavaScript", "TypeScript", "R"],
+    },
+    {
+      category: "Outils",
+      skills: ["Git/GitHub", "Docker", "Redis", "Jupyter", "Selenium", "Figma"],
     },
   ]
 
@@ -53,7 +43,7 @@ export function Skills() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, idx) => (
             <motion.div
               key={idx}
@@ -63,7 +53,7 @@ export function Skills() {
               transition={{ delay: idx * 0.1 }}
               className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
             >
-              <h3 className="text-xl font-semibold mb-6 text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold mb-5 text-gray-900 dark:text-white">
                 {category.category}
               </h3>
               <ul className="flex flex-wrap gap-2">
