@@ -38,18 +38,18 @@ export function Contact() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+            <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed text-pretty">
               Intéressé par une collaboration, un stage ou un projet de recherche en data science et intelligence artificielle?
               N'hésitez pas à me contacter.
             </p>
 
-            <div className="space-y-4">
+            <div className="grid md:grid-cols-3 gap-4 lg:gap-6">
               {contactLinks.map((link, index) => (
                 <motion.a
                   key={index}
@@ -58,7 +58,7 @@ export function Contact() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors group"
+                  className="flex items-center gap-4 md:gap-3 lg:gap-4 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors group"
                 >
                   <div className="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 transition-colors">
                     <link.icon className="w-5 h-5 text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
