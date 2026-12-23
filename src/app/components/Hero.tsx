@@ -30,8 +30,8 @@ export function Hero() {
             </h1>
 
             <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-              Spécialisée en machine learning, deep learning et analyse de données complexes.
-              Passionnée par la recherche et la création de solution à fort impact.
+              Spécialisée en AI automation, je conçois des agents IA qui automatisent les tâches complexes.
+              Passionnée aussi par le frontend, je crée des interfaces claires et agréables à utiliser.
             </p>
 
             <div className="flex gap-4">
