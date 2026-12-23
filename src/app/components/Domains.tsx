@@ -1,49 +1,60 @@
+import { Fragment } from "react"
 import { motion } from "motion/react"
-import { Bot, BrainCircuit, Code2 } from "lucide-react"
+
+const domains = [
+  {
+    title: "Agents IA & LLM",
+    description: "Systèmes multi-agents, mémoire et automatisation",
+  },
+  {
+    title: "Machine Learning",
+    description: "Modèles prédictifs et analyse de données",
+  },
+  {
+    title: "Développement Web",
+    description: "Applications et interfaces avec React et Angular",
+  },
+]
+
+/** Point entouré de deux traits fins : horizontal sur mobile, vertical sur ordinateur. */
+function Separator() {
+  return (
+    <div aria-hidden="true" className="flex md:flex-col items-center justify-center gap-3">
+      <span className="h-px w-12 md:h-8 md:w-px bg-white/30" />
+      <span className="w-1.5 h-1.5 rounded-full bg-white" />
+      <span className="h-px w-12 md:h-8 md:w-px bg-white/30" />
+    </div>
+  )
+}
 
 export function Domains() {
-  const domains = [
-    {
-      icon: Bot,
-      title: "Agents IA & LLM",
-      description: "Systèmes multi-agents, mémoire et automatisation",
-    },
-    {
-      icon: BrainCircuit,
-      title: "Machine Learning",
-      description: "Modèles prédictifs et analyse de données",
-    },
-    {
-      icon: Code2,
-      title: "Développement Web",
-      description: "Applications et interfaces avec React et Angular",
-    },
-  ]
-
   return (
     <section
-      className="py-16 px-4 bg-gradient-to-br from-blue-600 to-cyan-600 dark:from-blue-700 dark:to-cyan-700"
+      className="py-14 px-4 bg-gradient-to-br from-blue-600 to-cyan-600 dark:from-blue-700 dark:to-cyan-700"
       id="domains"
       aria-label="Domaines d'expertise"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-10 md:gap-8">
-          {domains.map(({ icon: Icon, title, description }, index) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="text-center"
-            >
-              <Icon className="w-10 h-10 mx-auto mb-4 text-white" aria-hidden="true" />
-              <h2 className="text-2xl lg:text-3xl font-bold text-white">{title}</h2>
-              <p className="text-sm md:text-base text-white/90 mt-2">{description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="max-w-6xl mx-auto grid gap-8 md:gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center"
+      >
+        {domains.map(({ title, description }, index) => (
+          <Fragment key={title}>
+            {index > 0 && <Separator />}
+            <div className="text-center">
+              <h2 className="text-2xl md:text-xl lg:text-2xl font-semibold tracking-tight text-white">
+                {title}
+              </h2>
+              <p className="max-w-64 mx-auto mt-2 text-sm md:text-base leading-relaxed text-balance text-white/90">
+                {description}
+              </p>
+            </div>
+          </Fragment>
+        ))}
+      </motion.div>
     </section>
   )
 }
