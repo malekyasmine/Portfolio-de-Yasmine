@@ -1,9 +1,11 @@
 import { motion } from "motion/react"
 import { useState, useEffect } from "react"
+import { Menu, X } from "lucide-react"
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("")
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +27,15 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [menuOpen])
+
   const navItems = [
     { label: "Accueil", href: "#hero" },
     { label: "Parcours", href: "#experience" },
@@ -38,12 +49,12 @@ export function Navigation() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800"
+        scrolled || menuOpen
+          ? "bg-white/95 md:bg-white/80 dark:bg-gray-900/95 md:dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800"
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 md:pr-20 py-4">
+      <div className="max-w-7xl mx-auto px-4 pr-20 py-4">
         <div className="flex items-center justify-between">
           <a href="#hero" className="font-bold text-xl text-gray-900 dark:text-white font-mono">
             
@@ -64,8 +75,41 @@ export function Navigation() {
               </a>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="md:hidden p-2 -my-1 rounded-lg text-gray-900 dark:text-white cursor-pointer"
+          >
+            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="md:hidden flex flex-col gap-1 px-4 pb-4 pt-2 border-t border-gray-200 dark:border-gray-800"
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className={`px-4 py-3 rounded-lg font-medium transition-colors ${
+                activeSection === item.href.slice(1)
+                  ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900"
+                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
     </motion.nav>
   )
 }

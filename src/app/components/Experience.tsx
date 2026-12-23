@@ -5,7 +5,7 @@ export function Experience() {
   const experiences = [
     {
       type: "work",
-      title: "Stage de recherche en IA (systeme agentique)",
+      title: "Stage de recherche en IA (système agentique)",
       organization: "Argonne National Laboratory",
       period: "septembre 2026 - juin 2027",
       description: "Conception d'un système de mémoire persistante pour des agents IA collaboratifs afin d'améliorer leur apprentissage, leur continuité et leur capacité à reprendre des workflows scientifiques de longue durée.",
@@ -19,13 +19,13 @@ export function Experience() {
     {
       type: "work",
       title: "Stage Data Science",
-      organization: "Algerie Télécom",
+      organization: "Algérie Télécom",
       period: "septembre 2025 - octobre 2025",
-      description: "Développement de modèles de classification pour la détection de la résiliation client. Implémentation de workflow ML complet en suivant la méthodologie CRISP-DM.",
+      description: "Développement de modèles de classification pour la détection de la résiliation client. Implémentation d'un workflow ML complet en suivant la méthodologie CRISP-DM.",
       achievements: [
-        "Manipulation, Analyse et prétraitement d'un Dataset de plus de 52k client.",
+        "Manipulation, analyse et prétraitement d'un dataset de plus de 52k clients.",
         "Développement d'un système prédictif atteignant 88,2% d'accuracy avec XGBoost.",
-        "Dévelopement d'un outils de prise de décision avec Streamlit.",
+        "Développement d'un outil de prise de décision avec Streamlit.",
       ],
       skills: ["Python", "Scikit-learn", "TensorFlow", "Streamlit", "Matplotlib"],
     },
@@ -33,17 +33,17 @@ export function Experience() {
 
   const education = [
     {
-      degree: "Master et Ingenieur d'état en informatique",
-      institution: "Ecole Nationale supérieur d'informatique (ESI)",
+      degree: "Master et Ingénieur d'État en informatique",
+      institution: "École nationale Supérieure d'Informatique (ESI)",
       period: "2022 - 2027",
-      details: "Spécialisation en Système Intélligent et données",
+      details: "Spécialisation en Systèmes Intelligents et Données",
       courses: ["Software engineering","AI automation","Deep Learning", "Computer Vision", "Optimization"],
     },
     {
-      degree: "Baccalauriat scientifique",
+      degree: "Baccalauréat scientifique",
       institution: "Lycée Raid Nahnah, Alger",
       period: "2021",
-      details: "Mention excellent",
+      details: "Mention Excellent",
       courses: [],
     },
   ]
