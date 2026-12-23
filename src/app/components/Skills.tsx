@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { motion } from "motion/react"
 import angularLogo from "../../assets/tech/angular.svg"
 import css3Logo from "../../assets/tech/css3.svg"
@@ -29,51 +30,53 @@ import vitejsLogo from "../../assets/tech/vitejs.svg"
 
 type Technology = {
   name: string
-  logo: string
+  /** Absent pour les notions et les outils sans logo : seul le nom s'affiche. */
+  logo?: string
   /** Logo trop sombre pour le thème sombre : affiché en blanc. */
   darkLogo?: boolean
 }
 
-type SkillCategory = {
-  category: string
-  technologies: Technology[]
-  /** Notions et outils sans logo. */
-  others?: string[]
-}
+type SkillCategory = { name: string; technologies: Technology[] }
 
-const skillCategories: SkillCategory[] = [
+const categories: SkillCategory[] = [
   {
-    category: "Agents IA & LLM",
+    name: "Agents IA & LLM",
     technologies: [
       { name: "LangGraph", logo: langgraphLogo, darkLogo: true },
+      { name: "Systèmes multi-agents" },
       { name: "Redis", logo: redisLogo },
+      { name: "LLM" },
+      { name: "Embeddings" },
+      { name: "Recherche hybride" },
     ],
-    others: ["Systèmes multi-agents", "LLM", "Embeddings", "Recherche hybride"],
   },
   {
-    category: "Machine Learning & Deep Learning",
+    name: "Machine Learning",
     technologies: [
       { name: "Scikit-learn", logo: scikitlearnLogo },
       { name: "TensorFlow", logo: tensorflowLogo },
-      { name: "Keras", logo: kerasLogo },
+      { name: "XGBoost" },
       { name: "PyTorch", logo: pytorchLogo },
+      { name: "Keras", logo: kerasLogo },
+      { name: "Transformers" },
+      { name: "CNN" },
+      { name: "NLP" },
     ],
-    others: ["XGBoost", "Transformers", "CNN", "NLP"],
   },
   {
-    category: "Données & Visualisation",
+    name: "Données & Visualisation",
     technologies: [
       { name: "Pandas", logo: pandasLogo, darkLogo: true },
       { name: "NumPy", logo: numpyLogo },
       { name: "PostgreSQL", logo: postgresqlLogo },
+      { name: "Power BI" },
       { name: "D3.js", logo: d3jsLogo },
       { name: "Matplotlib", logo: matplotlibLogo },
       { name: "Streamlit", logo: streamlitLogo },
     ],
-    others: ["Power BI"],
   },
   {
-    category: "Développement Web",
+    name: "Développement Web",
     technologies: [
       { name: "React", logo: reactLogo },
       { name: "Angular", logo: angularLogo },
@@ -84,18 +87,13 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: "Langages",
+    name: "Langages & Outils",
     technologies: [
       { name: "Python", logo: pythonLogo },
+      { name: "SQL" },
       { name: "JavaScript", logo: javascriptLogo },
       { name: "TypeScript", logo: typescriptLogo },
       { name: "R", logo: rLogo },
-    ],
-    others: ["SQL"],
-  },
-  {
-    category: "Outils",
-    technologies: [
       { name: "Git", logo: gitLogo },
       { name: "Docker", logo: dockerLogo },
       { name: "Jupyter", logo: jupyterLogo },
@@ -105,7 +103,56 @@ const skillCategories: SkillCategory[] = [
   },
 ]
 
+const filters: SkillCategory[] = [
+  {
+    name: "Tout",
+    // Vue d'ensemble : uniquement les technologies qui ont un logo.
+    technologies: categories.flatMap((category) => category.technologies.filter((tech) => tech.logo)),
+  },
+  ...categories,
+]
+
+/** Nombre minimal d'éléments pour que la bande dépasse la largeur de la section. */
+const MIN_ITEMS = 14
+const SECONDS_PER_ITEM = 2.5
+
+function Marquee({ technologies }: { technologies: Technology[] }) {
+  const copies = Math.ceil(MIN_ITEMS / technologies.length)
+  // Deux moitiés identiques : la boucle reprend sans saut à mi-parcours.
+  const items = Array.from({ length: copies * 2 }, () => technologies).flat()
+
+  return (
+    <div className="marquee overflow-hidden">
+      <ul
+        className="marquee-track flex w-max items-center"
+        style={{ animationDuration: `${copies * technologies.length * SECONDS_PER_ITEM}s` }}
+      >
+        {items.map(({ name, logo, darkLogo }, index) => (
+          <li
+            key={index}
+            aria-hidden={index >= technologies.length || undefined}
+            className="flex shrink-0 items-center gap-3 h-12 pr-12"
+          >
+            {logo && (
+              <img
+                src={logo}
+                alt=""
+                className={`w-9 h-9 object-contain ${darkLogo ? "dark:brightness-0 dark:invert" : ""}`}
+              />
+            )}
+            <span className="text-lg font-medium whitespace-nowrap text-gray-700 dark:text-gray-300">
+              {name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function Skills() {
+  const [active, setActive] = useState(filters[0])
+
   return (
     <section className="py-24 px-4" id="skills">
       <div className="max-w-6xl mx-auto">
@@ -113,7 +160,7 @@ export function Skills() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-8"
+          className="mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
             Expertise Technique
@@ -121,39 +168,25 @@ export function Skills() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="divide-y divide-gray-200 dark:divide-gray-800">
-          {skillCategories.map(({ category, technologies, others }) => (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="grid md:grid-cols-[14rem_1fr] gap-6 md:gap-12 py-8 md:items-center"
+        <div className="flex flex-wrap gap-x-6 gap-y-3 mb-12" role="group" aria-label="Filtrer les technologies par catégorie">
+          {filters.map((filter) => (
+            <button
+              key={filter.name}
+              type="button"
+              aria-pressed={filter === active}
+              onClick={() => setActive(filter)}
+              className={`pb-2 border-b-2 font-medium transition-colors cursor-pointer ${
+                filter === active
+                  ? "border-blue-600 text-gray-900 dark:text-white"
+                  : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+              }`}
             >
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{category}</h3>
-              <div>
-                <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-x-4 gap-y-6">
-                  {technologies.map(({ name, logo, darkLogo }) => (
-                    <li key={name} className="flex flex-col items-center gap-3 text-center">
-                      <img
-                        src={logo}
-                        alt=""
-                        className={`w-10 h-10 object-contain ${darkLogo ? "dark:brightness-0 dark:invert" : ""}`}
-                      />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">{name}</span>
-                    </li>
-                  ))}
-                </ul>
-                {others && (
-                  <p className="mt-6 text-sm text-gray-500 dark:text-gray-400">
-                    <span className="font-medium text-gray-700 dark:text-gray-300">Et aussi : </span>
-                    {others.join(" · ")}
-                  </p>
-                )}
-              </div>
-            </motion.div>
+              {filter.name}
+            </button>
           ))}
         </div>
+
+        <Marquee key={active.name} technologies={active.technologies} />
       </div>
     </section>
   )
