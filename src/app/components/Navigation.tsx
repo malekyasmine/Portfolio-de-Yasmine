@@ -9,7 +9,7 @@ export function Navigation() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
 
-      const sections = ["hero", "stats", "experience", "skills", "projects", "publications", "contact"]
+      const sections = ["hero", "domains", "experience", "skills", "projects", "publications", "contact"]
       const current = sections.find(section => {
         const element = document.getElementById(section)
         if (element) {

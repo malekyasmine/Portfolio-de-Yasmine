@@ -3,7 +3,7 @@ import { ThemeToggle } from "./components/ThemeToggle"
 import { ScrollToTop } from "./components/ScrollToTop"
 import { Navigation } from "./components/Navigation"
 import { Hero } from "./components/Hero"
-import { Stats } from "./components/Stats"
+import { Domains } from "./components/Domains"
 import { TechStack } from "./components/TechStack"
 import { Experience } from "./components/Experience"
 import { Skills } from "./components/Skills"
@@ -23,7 +23,7 @@ export default function App() {
         <ThemeToggle />
         <ScrollToTop />
         <Hero />
-        <Stats />
+        <Domains />
         <TechStack />
         <Experience />
         <Skills />
