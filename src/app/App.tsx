@@ -4,7 +4,6 @@ import { ScrollToTop } from "./components/ScrollToTop"
 import { Navigation } from "./components/Navigation"
 import { Hero } from "./components/Hero"
 import { Domains } from "./components/Domains"
-import { TechStack } from "./components/TechStack"
 import { Experience } from "./components/Experience"
 import { Skills } from "./components/Skills"
 import { DataVisualization } from "./components/DataVisualization"
@@ -24,7 +23,6 @@ export default function App() {
         <ScrollToTop />
         <Hero />
         <Domains />
-        <TechStack />
         <Experience />
         <Skills />
         {/* <DataVisualization /> */}
