@@ -54,18 +54,20 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
         link: "https://github.com/malekyasmine/Churn-detection-Algerie-Telecom",
       },
       {
-        title: "Outils de visualisation Healthcare",
+        title: "Analyse du comportement client",
         description:
-          "Tableau de bord interactif pour l'analyse de données médicales, avec visualisations D3.js et cartographie des hôpitaux.",
+          "Analyse des habitudes d'achat de clients, de la préparation des données en Python au tableau de bord Power BI.",
         details:
-          "Outil d'analyse visuelle construit sur des données de santé synthétiques. Il permet d'explorer les admissions, les pathologies et les durées de séjour à travers des graphiques reliés à une carte.",
+          "Projet de Business Intelligence qui étudie les dépenses, les segments de clients, les préférences de produits et les abonnements, afin d'orienter les décisions commerciales.",
         highlights: [
-          "Filtres par hôpital, pathologie, tranche d'âge, genre et type d'admission.",
-          "Filtrage croisé entre les marqueurs ArcGIS et les graphiques D3.js.",
-          "Matrice de corrélation, durées de séjour par pathologie et répartition des admissions.",
+          "Nettoyage des données avec Pandas et traitement des valeurs manquantes.",
+          "Création de variables : tranches d'âge et fréquence d'achat.",
+          "Chargement dans PostgreSQL et analyse des revenus, remises et abonnements en SQL.",
+          "Segmentation des clients en nouveaux, réguliers et fidèles.",
+          "Tableau de bord Power BI interactif avec filtres.",
         ],
-        tags: ["JavaScript", "D3.js", "ArcGIS API", "HTML", "CSS"],
-        link: "https://github.com/malekyasmine/Infovis-Medical-Dashboard",
+        tags: ["Python", "Pandas", "SQL", "PostgreSQL", "Power BI"],
+        link: "https://github.com/malekyasmine/Customer_Behavior_BI_Project",
       },
     ],
   },
@@ -116,6 +118,20 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
           "Lookbook et navigation adaptée au mobile.",
         ],
         tags: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+      },
+      {
+        title: "Outils de visualisation Healthcare",
+        description:
+          "Tableau de bord interactif pour l'analyse de données médicales, avec visualisations D3.js et cartographie des hôpitaux.",
+        details:
+          "Outil d'analyse visuelle construit sur des données de santé synthétiques. Il permet d'explorer les admissions, les pathologies et les durées de séjour à travers des graphiques reliés à une carte.",
+        highlights: [
+          "Filtres par hôpital, pathologie, tranche d'âge, genre et type d'admission.",
+          "Filtrage croisé entre les marqueurs ArcGIS et les graphiques D3.js.",
+          "Matrice de corrélation, durées de séjour par pathologie et répartition des admissions.",
+        ],
+        tags: ["JavaScript", "D3.js", "ArcGIS API", "HTML", "CSS"],
+        link: "https://github.com/malekyasmine/Infovis-Medical-Dashboard",
       },
     ],
   },
