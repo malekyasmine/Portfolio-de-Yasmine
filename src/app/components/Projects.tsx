@@ -8,6 +8,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog"
+import lmcsAccueil from "../../assets/projects/lmcs-accueil.webp"
+import lmcsTableauDeBord from "../../assets/projects/lmcs-tableau-de-bord.webp"
+import lmcsStatistiques from "../../assets/projects/lmcs-statistiques.webp"
+import lmcsConnexion from "../../assets/projects/lmcs-connexion.webp"
+import healthAccueil from "../../assets/projects/health-accueil.webp"
+import healthDossierPatient from "../../assets/projects/health-dossier-patient.webp"
+import healthAjoutDossier from "../../assets/projects/health-ajout-dossier.webp"
+import healthConnexion from "../../assets/projects/health-connexion.webp"
+import ecommerceAccueil from "../../assets/projects/ecommerce-accueil.webp"
+import ecommerceRobes from "../../assets/projects/ecommerce-robes.webp"
+import ecommerceProduit from "../../assets/projects/ecommerce-produit.webp"
+import ecommerceLookbook from "../../assets/projects/ecommerce-lookbook.webp"
+import healthcareAccueil from "../../assets/projects/healthcare-accueil.webp"
+import healthcareResultats from "../../assets/projects/healthcare-resultats.webp"
+import healthcareFacturation from "../../assets/projects/healthcare-facturation.webp"
+
+type Screenshot = { src: string; caption: string }
 
 type Project = {
   title: string
@@ -16,6 +33,8 @@ type Project = {
   highlights: string[]
   tags: string[]
   link?: string
+  /** La première capture sert de couverture dans la box. */
+  screenshots?: Screenshot[]
   /** Projet pas encore réalisé : affiche le badge « À venir ». */
   upcoming?: boolean
 }
@@ -94,6 +113,12 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
     projects: [
       {
         title: "Insight LMCS",
+        screenshots: [
+          { src: lmcsAccueil, caption: "Page d'accueil" },
+          { src: lmcsTableauDeBord, caption: "Tableau de bord" },
+          { src: lmcsStatistiques, caption: "Statistiques du laboratoire" },
+          { src: lmcsConnexion, caption: "Connexion" },
+        ],
         description:
           "Application web de suivi des productions scientifiques et de l'encadrement des chercheurs du laboratoire LMCS (ESI).",
         details:
@@ -109,6 +134,12 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       },
       {
         title: "Plateforme Health",
+        screenshots: [
+          { src: healthAccueil, caption: "Page d'accueil" },
+          { src: healthDossierPatient, caption: "Dossier patient (données fictives)" },
+          { src: healthAjoutDossier, caption: "Ajout d'un dossier patient" },
+          { src: healthConnexion, caption: "Connexion" },
+        ],
         description:
           "Plateforme de gestion des dossiers patients informatisés, facilitant les échanges entre le personnel médical et les patients.",
         details:
@@ -124,6 +155,12 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       },
       {
         title: "E-commerce",
+        screenshots: [
+          { src: ecommerceAccueil, caption: "Page d'accueil" },
+          { src: ecommerceRobes, caption: "Boutique avec filtres" },
+          { src: ecommerceProduit, caption: "Fiche produit" },
+          { src: ecommerceLookbook, caption: "Lookbook" },
+        ],
         description:
           "Site de vente en ligne de vêtements pour femme, du catalogue jusqu'à la commande.",
         details:
@@ -138,6 +175,11 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       },
       {
         title: "Outils de visualisation Healthcare",
+        screenshots: [
+          { src: healthcareAccueil, caption: "Indicateurs et filtres" },
+          { src: healthcareResultats, caption: "Résultats de tests et démographie" },
+          { src: healthcareFacturation, caption: "Facturation, corrélations et durées de séjour" },
+        ],
         description:
           "Tableau de bord interactif pour l'analyse de données médicales, avec visualisations D3.js et cartographie des hôpitaux.",
         details:
@@ -173,6 +215,41 @@ function Tags({ tags }: { tags: string[] }) {
           {tag}
         </span>
       ))}
+    </div>
+  )
+}
+
+function Gallery({ title, screenshots }: { title: string; screenshots: Screenshot[] }) {
+  const [current, setCurrent] = useState(screenshots[0])
+
+  return (
+    <div className="min-w-0">
+      <figure>
+        <img
+          src={current.src}
+          alt={`${title} : ${current.caption}`}
+          className="w-full aspect-video object-contain rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-900"
+        />
+        <figcaption className="mt-2 text-sm text-center text-gray-600 dark:text-gray-400">
+          {current.caption}
+        </figcaption>
+      </figure>
+      <div className="grid grid-cols-4 gap-2 mt-3">
+        {screenshots.map((screenshot) => (
+          <button
+            key={screenshot.src}
+            type="button"
+            onClick={() => setCurrent(screenshot)}
+            aria-label={`Afficher : ${screenshot.caption}`}
+            aria-pressed={screenshot === current}
+            className={`rounded-md overflow-hidden border-2 transition-colors cursor-pointer ${
+              screenshot === current ? "border-blue-600" : "border-transparent hover:border-blue-400"
+            }`}
+          >
+            <img src={screenshot.src} alt="" className="w-full aspect-video object-cover object-top" />
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
@@ -234,43 +311,53 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group flex flex-col p-6 md:p-8 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+              className="group flex flex-col overflow-hidden bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
             >
-              <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                {project.title}
-              </h3>
-              {project.upcoming && (
-                <div className="flex mb-3">
-                  <UpcomingBadge />
-                </div>
+              {project.screenshots && (
+                <img
+                  src={project.screenshots[0].src}
+                  alt={`Aperçu de ${project.title}`}
+                  loading="lazy"
+                  className="w-full aspect-video object-cover object-top border-b border-gray-200 dark:border-gray-700"
+                />
               )}
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                {project.description}
-              </p>
-              <Tags tags={project.tags} />
-
-              <div className="flex justify-end gap-3 mt-auto pt-6">
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Code source de ${project.title} sur GitHub`}
-                    className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
-                  >
-                    <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                  </a>
+              <div className="flex flex-col flex-1 p-6 md:p-8">
+                <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  {project.title}
+                </h3>
+                {project.upcoming && (
+                  <div className="flex mb-3">
+                    <UpcomingBadge />
+                  </div>
                 )}
-                <button
-                  type="button"
-                  onClick={() => showDetails(project)}
-                  aria-haspopup="dialog"
-                  aria-label={`Détails de ${project.title}`}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
-                >
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
-                  <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                </button>
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                  {project.description}
+                </p>
+                <Tags tags={project.tags} />
+
+                <div className="flex justify-end gap-3 mt-auto pt-6">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Code source de ${project.title} sur GitHub`}
+                      className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
+                    >
+                      <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => showDetails(project)}
+                    aria-haspopup="dialog"
+                    aria-label={`Détails de ${project.title}`}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
+                  >
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
+                    <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                  </button>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -289,6 +376,10 @@ export function Projects() {
                 {selected.details}
               </DialogDescription>
             </DialogHeader>
+
+            {selected.screenshots && (
+              <Gallery key={selected.title} title={selected.title} screenshots={selected.screenshots} />
+            )}
 
             <div>
               <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">
