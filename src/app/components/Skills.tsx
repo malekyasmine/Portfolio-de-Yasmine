@@ -5,33 +5,35 @@ export function Skills() {
     {
       category: "Machine Learning",
       skills: [
-        { name: "Scikit-learn", level: 90 },
-        { name: "TensorFlow", level: 85 },
-        { name: "PyTorch", level: 80 },
+        "Scikit-learn",
+        "TensorFlow",
+        "PyTorch",
       ],
     },
     {
       category: "Deep Learning",
       skills: [
-        { name: "CNN", level: 85 },
-        { name: "NLP", level: 80 },
-        { name: "Transformers", level: 70 },
+        "CNN",
+        "NLP",
+        "Transformers",
       ],
     },
     {
       category: "Data Engineering",
       skills: [
-        { name: "Python", level: 80 },
-        { name: "SQL", level: 92 },
-        { name: "R", level: 50 },
+        "Python",
+        "SQL",
+        "R",
       ],
     },
     {
       category: "Tools & Frameworks",
       skills: [
-        { name: "Jupyter", level: 95 },
-        { name: "Docker", level: 75 },
-        { name: "Git/Github", level: 85 },
+        "Jupyter",
+        "Docker",
+        "Git/GitHub",
+        "LangGraph",
+        "Redis",
       ],
     },
   ]
@@ -64,29 +66,16 @@ export function Skills() {
               <h3 className="text-xl font-semibold mb-6 text-gray-900 dark:text-white">
                 {category.category}
               </h3>
-              <div className="space-y-5">
-                {category.skills.map((skill, i) => (
-                  <div key={i}>
-                    <div className="flex justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {skill.name}
-                      </span>
-                      <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: idx * 0.1 + i * 0.1 }}
-                        className="h-full bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full"
-                      />
-                    </div>
-                  </div>
+              <ul className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="px-3 py-1.5 text-sm font-medium rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800/50"
+                  >
+                    {skill}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </motion.div>
           ))}
         </div>
