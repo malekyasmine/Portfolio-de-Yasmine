@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { motion } from "motion/react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import angularLogo from "../../assets/tech/angular.svg"
 import css3Logo from "../../assets/tech/css3.svg"
 import d3jsLogo from "../../assets/tech/d3js.svg"
@@ -151,7 +152,15 @@ function Marquee({ technologies }: { technologies: Technology[] }) {
 }
 
 export function Skills() {
-  const [active, setActive] = useState(filters[0])
+  const [activeIndex, setActiveIndex] = useState(0)
+  const active = filters[activeIndex]
+
+  // Navigation en boucle : après la dernière catégorie, on revient à la première.
+  const move = (step: number) =>
+    setActiveIndex((index) => (index + step + filters.length) % filters.length)
+
+  const arrowClass =
+    "shrink-0 p-2 rounded-full border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-500 dark:hover:text-blue-400 transition-colors cursor-pointer"
 
   return (
     <section className="py-24 px-4" id="skills">
@@ -168,22 +177,39 @@ export function Skills() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-3 mb-12" role="group" aria-label="Filtrer les technologies par catégorie">
-          {filters.map((filter) => (
-            <button
-              key={filter.name}
-              type="button"
-              aria-pressed={filter === active}
-              onClick={() => setActive(filter)}
-              className={`pb-2 border-b-2 font-medium transition-colors cursor-pointer ${
-                filter === active
-                  ? "border-blue-600 text-gray-900 dark:text-white"
-                  : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
-            >
-              {filter.name}
+        <div className="mb-12" role="group" aria-label="Choisir une catégorie de technologies">
+          <div className="flex items-center justify-between max-w-md mx-auto">
+            <button type="button" onClick={() => move(-1)} aria-label="Catégorie précédente" className={arrowClass}>
+              <ChevronLeft className="w-5 h-5" />
             </button>
-          ))}
+            <h3
+              aria-live="polite"
+              className="px-2 text-center text-xl md:text-2xl font-semibold text-gray-900 dark:text-white"
+            >
+              <motion.span
+                key={active.name}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              >
+                {active.name}
+              </motion.span>
+            </h3>
+            <button type="button" onClick={() => move(1)} aria-label="Catégorie suivante" className={arrowClass}>
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div aria-hidden="true" className="flex justify-center gap-2 mt-4">
+            {filters.map((filter, index) => (
+              <span
+                key={filter.name}
+                className={`h-1.5 rounded-full transition-all ${
+                  index === activeIndex ? "w-6 bg-blue-600" : "w-1.5 bg-gray-300 dark:bg-gray-700"
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         <Marquee key={active.name} technologies={active.technologies} />
