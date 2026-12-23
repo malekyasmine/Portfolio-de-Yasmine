@@ -37,3 +37,17 @@
     display: none;
   }
 }
+
+/* Portrait détouré : le contour néon suit la silhouette grâce à la transparence de l'image */
+.neon-portrait {
+  /* Marge pour la lueur, sauf en bas où le buste se fond dans la page */
+  padding: 3rem 3rem 0;
+  margin: -3rem -3rem 0;
+  mask-image: linear-gradient(to bottom, black 70%, transparent 97%);
+}
+
+.neon-portrait img {
+  filter: drop-shadow(1.5px 0 0 #38bdf8) drop-shadow(-1.5px 0 0 #38bdf8)
+    drop-shadow(0 1.5px 0 #38bdf8) drop-shadow(0 -1.5px 0 #38bdf8)
+    drop-shadow(0 0 6px #0ea5e9) drop-shadow(0 0 22px #2563eb);
+}

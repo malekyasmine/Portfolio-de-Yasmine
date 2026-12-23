@@ -1,14 +1,7 @@
 import { motion } from "motion/react"
-import { Terminal } from "lucide-react"
+import portrait from "../../assets/hero/portrait.webp"
 
 export function Hero() {
-  const codeSnippets = [
-    "import numpy as np",
-    "from sklearn.model_selection import train_test_split",
-    "model.fit(X_train, y_train)",
-    "accuracy = model.score(X_test, y_test)",
-  ]
-
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 py-20 pt-24" id="hero">
       {/* Grid background */}
@@ -57,45 +50,20 @@ export function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            className="relative flex justify-center"
           >
-            <div className="relative bg-gray-900 dark:bg-gray-950 rounded-xl border border-gray-700 overflow-hidden shadow-2xl">
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-700">
-                <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                </div>
-                <div className="flex items-center gap-2 ml-4 text-gray-400">
-                  <Terminal className="w-4 h-4" />
-                  <span className="text-sm font-mono">model_training.py</span>
-                </div>
-              </div>
-              <div className="p-6 font-mono text-sm">
-                {codeSnippets.map((line, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    className="mb-2"
-                  >
-                    <span className="text-gray-500 mr-4">{i + 1}</span>
-                    <span className="text-cyan-400">{line}</span>
-                  </motion.div>
-                ))}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.2, repeat: Infinity, duration: 1 }}
-                  className="inline-block w-2 h-4 bg-cyan-400 ml-1"
-                />
-              </div>
+            {/* Halo derrière la silhouette */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-1/4 mx-auto w-72 h-72 md:w-96 md:h-96 bg-blue-500/25 dark:bg-blue-500/30 rounded-full blur-3xl"
+            />
+            <div className="neon-portrait relative">
+              <img
+                src={portrait}
+                alt="Portrait de Yasmine"
+                className="w-auto h-[24rem] md:h-[30rem] lg:h-[34rem] max-w-full object-contain"
+              />
             </div>
-
-            {/* Floating elements */}
-            <div className="absolute -z-10 top-0 right-0 w-72 h-72 bg-blue-500/20 dark:bg-blue-500/10 rounded-full blur-3xl" />
-            <div className="absolute -z-10 bottom-0 left-0 w-72 h-72 bg-cyan-500/20 dark:bg-cyan-500/10 rounded-full blur-3xl" />
           </motion.div>
         </div>
       </div>
