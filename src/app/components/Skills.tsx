@@ -132,18 +132,20 @@ function Marquee({ technologies }: { technologies: Technology[] }) {
           <li
             key={index}
             aria-hidden={index >= technologies.length || undefined}
-            className="flex shrink-0 items-center gap-3 h-12 pr-12"
+            className="shrink-0 pr-6"
           >
-            {logo && (
-              <img
-                src={logo}
-                alt=""
-                className={`w-9 h-9 object-contain ${darkLogo ? "dark:brightness-0 dark:invert" : ""}`}
-              />
-            )}
-            <span className="text-lg font-medium whitespace-nowrap text-gray-700 dark:text-gray-300">
-              {name}
-            </span>
+            <div className="flex items-center gap-3 h-14 px-6 bg-gray-100 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+              {logo && (
+                <img
+                  src={logo}
+                  alt=""
+                  className={`w-7 h-7 object-contain ${darkLogo ? "dark:brightness-0 dark:invert" : ""}`}
+                />
+              )}
+              <span className="font-medium whitespace-nowrap text-gray-700 dark:text-gray-300">
+                {name}
+              </span>
+            </div>
           </li>
         ))}
       </ul>
