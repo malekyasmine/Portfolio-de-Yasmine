@@ -1,47 +1,150 @@
+import { useState } from "react"
 import { motion } from "motion/react"
-import { Github, ExternalLink, ArrowUpRight } from "lucide-react"
+import { Github, ArrowUpRight, Brain, Code2 } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog"
+
+type Project = {
+  title: string
+  description: string
+  details: string
+  highlights: string[]
+  tags: string[]
+  link?: string
+}
+
+const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = [
+  {
+    name: "AI Engineering",
+    icon: Brain,
+    projects: [
+      {
+        title: "GAIED",
+        description:
+          "Mémoire partagée et persistante pour des agents IA scientifiques, fondée sur la provenance et accompagnée d'un agent d'analyse en ligne.",
+        details:
+          "GAIED fait collaborer plusieurs agents LLM qui explorent l'espace chimique à la recherche de molécules à haute énergie d'ionisation. Le module pgmem leur ajoute une mémoire commune, organisée en espaces distincts et reliée en un graphe dans Redis, afin qu'ils apprennent de leurs expériences sans propager de connaissances erronées.",
+        highlights: [
+          "Séparation des observations, des expériences des agents, des jugements, des connaissances consolidées et des recommandations.",
+          "Recherche hybride combinant mots-clés, embeddings et graphe.",
+          "Agent d'analyse indépendant qui vérifie les affirmations des agents et les guide pendant l'exécution.",
+          "Traçabilité de chaque interprétation jusqu'aux tâches enregistrées par Flowcept.",
+        ],
+        tags: ["Python", "LangGraph", "Academy", "Redis", "Flowcept", "Docker"],
+        link: "https://github.com/LinaDiaf/GAIED/tree/feature/pgmem-v4",
+      },
+      {
+        title: "Prédiction de churn (Algérie Télécom)",
+        description:
+          "Modèle prédictif identifiant les clients susceptibles de résilier leur abonnement, de la préparation des données à l'application de prédiction.",
+        details:
+          "Projet réalisé pendant mon stage chez Algérie Télécom. Il couvre un pipeline complet de classification binaire sur des classes déséquilibrées, avec une comparaison de modèles de Machine Learning et de Deep Learning.",
+        highlights: [
+          "Nettoyage des données, encodage des variables et suppression des colonnes révélant la réponse.",
+          "Rééquilibrage des classes avec SMOTE sur le jeu d'entraînement.",
+          "Comparaison de Random Forest, XGBoost, régression logistique, KNN, MLP et GRU.",
+          "Modèle XGBoost final intégré dans une application Streamlit.",
+        ],
+        tags: ["Python", "Scikit-learn", "XGBoost", "Pandas", "SMOTE", "Streamlit"],
+        link: "https://github.com/malekyasmine/Churn-detection-Algerie-Telecom",
+      },
+      {
+        title: "Outils de visualisation Healthcare",
+        description:
+          "Tableau de bord interactif pour l'analyse de données médicales, avec visualisations D3.js et cartographie des hôpitaux.",
+        details:
+          "Outil d'analyse visuelle construit sur des données de santé synthétiques. Il permet d'explorer les admissions, les pathologies et les durées de séjour à travers des graphiques reliés à une carte.",
+        highlights: [
+          "Filtres par hôpital, pathologie, tranche d'âge, genre et type d'admission.",
+          "Filtrage croisé entre les marqueurs ArcGIS et les graphiques D3.js.",
+          "Matrice de corrélation, durées de séjour par pathologie et répartition des admissions.",
+        ],
+        tags: ["JavaScript", "D3.js", "ArcGIS API", "HTML", "CSS"],
+        link: "https://github.com/malekyasmine/Infovis-Medical-Dashboard",
+      },
+    ],
+  },
+  {
+    name: "Software Development",
+    icon: Code2,
+    projects: [
+      {
+        title: "Insight LMCS",
+        description:
+          "Application web de suivi des productions scientifiques et de l'encadrement des chercheurs du laboratoire LMCS (ESI).",
+        details:
+          "Insight LMCS centralise les chercheurs, publications, conférences et journaux, encadrements et projets du laboratoire, pour en faciliter la consultation, la mise à jour et l'analyse. J'ai travaillé sur le frontend de l'application.",
+        highlights: [
+          "Recherche par mot-clé et par filtres dans chaque catégorie.",
+          "Espaces adaptés aux rôles : visiteur, chercheur, assistant, directeur et admin.",
+          "Formulaires d'ajout et de modification des publications, projets et encadrements.",
+          "Tableau de bord pour la gestion des utilisateurs et des données du laboratoire.",
+        ],
+        tags: ["React", "Vite", "React Router", "JavaScript", "CSS", "Figma"],
+        link: "https://github.com/malekyasmine/insight-lmcs",
+      },
+      {
+        title: "Plateforme Health",
+        description:
+          "Plateforme de gestion des dossiers patients informatisés, facilitant les échanges entre le personnel médical et les patients.",
+        details:
+          "Application hospitalière composée d'un frontend Angular et d'un backend Django. J'ai réalisé le frontend, avec une interface pensée pour consulter et mettre à jour facilement les informations médicales.",
+        highlights: [
+          "Espaces dédiés aux médecins, infirmiers, laborantins, radiologues, patients et administrateurs.",
+          "Gestion des consultations, ordonnances, soins et bilans biologiques et radiologiques.",
+          "Recherche d'un dossier patient par QR code.",
+          "Tests fonctionnels avec Selenium.",
+        ],
+        tags: ["Angular", "TypeScript", "Tailwind CSS", "Django", "Selenium", "Figma"],
+        link: "https://github.com/Projet-IGL",
+      },
+      {
+        title: "VEL",
+        description:
+          "Site de vente en ligne de vêtements pour femme, du catalogue jusqu'à la commande.",
+        details:
+          "Interface e-commerce au style éditorial et épuré, conçue pour une boutique de mode féminine : robes, ensembles, chemises et pantalons.",
+        highlights: [
+          "Boutique avec catégories, filtres, recherche et aperçu rapide des produits.",
+          "Panier et liste de favoris conservés entre les visites.",
+          "Parcours de commande avec informations de livraison et récapitulatif.",
+          "Lookbook et navigation adaptée au mobile.",
+        ],
+        tags: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+      },
+    ],
+  },
+]
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span
+          key={tag}
+          className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md font-mono"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  )
+}
 
 export function Projects() {
-  const projects = [
-    {
-      title: "Prédiction de churn (Algerie Télécom)",
-      description: "Développement d'un modèle prédictif utilisant XGBoost. Optimisation des hyperparamètres via GridSearchCV. Précision de 88.3% avec un recall de 72.9%.",
-      metrics: [
-        { label: "Accuracy", value: "88.3%" },
-        { label: "Dataset", value: "52K+" },
-      ],
-      tags: ["Scikit-learn", "Pandas", "SMOTE", "Feature Engineering"],
-      year: "2025",
-      link : "https://github.com/malekyasmine/Churn-detection-project-Alg-rie-T-l-com-",
-    },
-    {
-      title: "Outils de visualisation Healthcare",
-      description: "Conception d'un tableau de bord interactif avec 4+ visualisations D3.js et cartographie géospatiale des hôpitaux. Intégration d'un filtrage croisé entre les marqueurs ArcGIS et les graphiques D3.",
-      metrics: [
-        { label: "Visualisations", value: "+4" },
-        { label: "Dataset", value: "10K+" },
-      ],
-      tags: ["Javascript", "D3js", "ArcGis API", "Html"],
-      year: "2025",
-      link : "https://github.com/malekyasmine/Infovis-Medical-Dashboard",
-    },
-    {
-      title: "Plateforme de Gestion des Chercheurs du Laboratoire LMCS (ESI)",
-      description: "Développement du frontend d'une application web dédiée au suivi des productions scientifiques et des encadrements. Automatisation de la collecte de données bibliographiques via l'API DBLP pour centraliser les publications des membres du laboratoire.",
-      metrics: [],
-      tags: ["React","nodejs", "Figma", "html", "Javascript", "Css"],
-      year: "2024",
-      link : "",
-    },
-    {
-      title: "Platforme Health de gestion des dossiers patients",
-      description: "Réalisation du frontend d'une application de gestion hospitalière sécurisée. Interface optimisée pour la consultation et la mise à jour fluide des informations médicales.",
-      metrics: [],
-      tags: ["Angular", "Figma","git", "Selinium"],
-      year: "2025",
-      link : "https://github.com/Projet-IGL",
-    },
-  ]
+  const [selected, setSelected] = useState<Project | null>(null)
+  const [open, setOpen] = useState(false)
+
+  // `selected` is kept on close so the content stays visible during the exit animation.
+  const showDetails = (project: Project) => {
+    setSelected(project)
+    setOpen(true)
+  }
 
   return (
     <section className="py-24 px-4 bg-gray-50 dark:bg-gray-900" id="projects">
@@ -58,77 +161,106 @@ export function Projects() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="space-y-6">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all overflow-hidden"
-            >
-              <div className="p-6 md:p-8">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                        {project.title}
-                      </h3>
-                      <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">
-                        {project.year}
-                      </span>
-                    </div>
+        <div className="space-y-16">
+          {categories.map(({ name, icon: Icon, projects }) => (
+            <div key={name}>
+              <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white flex items-center gap-2">
+                <Icon className="w-6 h-6" />
+                {name}
+              </h3>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {projects.map((project, index) => (
+                  <motion.div
+                    key={project.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group flex flex-col p-6 md:p-8 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                  >
+                    <h4 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {project.title}
+                    </h4>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
                       {project.description}
                     </p>
-                  </div>
-                </div>
+                    <Tags tags={project.tags} />
 
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  {project.metrics.map((metric, i) => (
-                    <div
-                      key={i}
-                      className="px-4 py-3 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700"
-                    >
-                      <div className="text-2xl font-bold text-gray-900 dark:text-white font-mono">
-                        {metric.value}
-                      </div>
-                      <div className="text-sm text-gray-500 dark:text-gray-400">
-                        {metric.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md font-mono"
+                    <div className="flex justify-end gap-3 mt-auto pt-6">
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Code source de ${project.title} sur GitHub`}
+                          className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
+                        >
+                          <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => showDetails(project)}
+                        aria-haspopup="dialog"
+                        aria-label={`Détails de ${project.title}`}
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
                       >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-3">
-                    <a href={project.link} className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
-                     target="_blank"
-                     rel="noopener noreferrer">
-                      <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                    </a>
-                    <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors">
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
-                      <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    </button>
-                  </div>
-                </div>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
+                        <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        {selected && (
+          <DialogContent className="max-h-[85vh] overflow-y-auto gap-6 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 md:p-8 sm:max-w-2xl">
+            <DialogHeader className="text-left">
+              <DialogTitle className="pr-8 text-2xl leading-tight font-bold text-gray-900 dark:text-white">
+                {selected.title}
+              </DialogTitle>
+              <DialogDescription className="text-base leading-relaxed text-gray-600 dark:text-gray-400">
+                {selected.details}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div>
+              <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">Points clés</h4>
+              <ul className="space-y-2">
+                {selected.highlights.map((highlight) => (
+                  <li key={highlight} className="flex items-start text-gray-600 dark:text-gray-400">
+                    <span className="text-blue-600 mr-2">▸</span>
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">Technologies</h4>
+              <Tags tags={selected.tags} />
+            </div>
+
+            {selected.link && (
+              <a
+                href={selected.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors justify-self-start"
+              >
+                <Github className="w-4 h-4" />
+                Voir sur GitHub
+              </a>
+            )}
+          </DialogContent>
+        )}
+      </Dialog>
     </section>
   )
 }
