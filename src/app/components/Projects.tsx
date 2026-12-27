@@ -226,13 +226,13 @@ function UpcomingBadge() {
   )
 }
 
-function Tags({ tags }: { tags: string[] }) {
+function Tags({ tags, small = false }: { tags: string[]; small?: boolean }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className={`flex flex-wrap ${small ? "gap-1.5" : "gap-2"}`}>
       {tags.map((tag) => (
         <span
           key={tag}
-          className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md font-mono"
+          className={`${small ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm"} bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md font-mono`}
         >
           {tag}
         </span>
@@ -294,42 +294,43 @@ export function Projects() {
   return (
     <section className="pt-24 pb-12 px-4 bg-gray-50 dark:bg-gray-900" id="projects">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            {t("Projets Sélectionnés")}
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
-        </motion.div>
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+              {t("Projets Sélectionnés")}
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
+          </motion.div>
 
-        <div className="flex flex-wrap gap-3 mb-10" role="group" aria-label={t("Filtrer les projets par catégorie")}>
-          {categories.map((category) => {
-            const Icon = category.icon
-            const isActive = category === activeCategory
-            return (
-              <button
-                key={category.name}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveCategory(category)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-lg border font-medium transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-blue-600 border-blue-600 text-white"
-                    : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 dark:hover:border-blue-500"
-                }`}
-              >
-                <Icon className="w-5 h-5" />
-                {category.name}
-              </button>
-            )
-          })}
+          <div className="flex flex-wrap gap-3" role="group" aria-label={t("Filtrer les projets par catégorie")}>
+            {categories.map((category) => {
+              const Icon = category.icon
+              const isActive = category === activeCategory
+              return (
+                <button
+                  key={category.name}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-lg border font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-blue-600 border-blue-600 text-white"
+                      : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 dark:hover:border-blue-500"
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                  {category.name}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           {activeCategory.projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -337,31 +338,35 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group flex flex-col overflow-hidden bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+              className="group flex flex-col gap-4 p-4 lg:p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
             >
-              {project.screenshots && (
-                <img
-                  src={project.screenshots[0].src}
-                  alt={`${t("Aperçu de")} ${t(project.title)}`}
-                  loading="lazy"
-                  className="w-full aspect-video object-cover object-top border-b border-gray-200 dark:border-gray-700"
-                />
-              )}
-              <div className="flex flex-col flex-1 p-6 md:p-8">
-                <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {t(project.title)}
-                </h3>
-                {project.upcoming && (
-                  <div className="flex mb-3">
-                    <UpcomingBadge />
-                  </div>
+              <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
+                {project.screenshots && (
+                  <img
+                    src={project.screenshots[0].src}
+                    alt={`${t("Aperçu de")} ${t(project.title)}`}
+                    loading="lazy"
+                    className="w-full lg:w-[46%] shrink-0 self-start aspect-video object-cover object-top rounded-lg border border-gray-200 dark:border-gray-700"
+                  />
                 )}
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                  {t(project.description)}
-                </p>
-                <Tags tags={project.tags} />
+                <div className="min-w-0">
+                  <h3 className="text-lg font-bold leading-snug mb-1.5 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {t(project.title)}
+                  </h3>
+                  {project.upcoming && (
+                    <div className="flex mb-1.5">
+                      <UpcomingBadge />
+                    </div>
+                  )}
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {t(project.description)}
+                  </p>
+                </div>
+              </div>
 
-                <div className="flex justify-end gap-3 mt-auto pt-6">
+              <div className="flex items-end justify-between gap-4 mt-auto">
+                <Tags tags={project.tags} small />
+                <div className="flex shrink-0 gap-2">
                   {project.link && (
                     <a
                       href={project.link}
@@ -370,7 +375,7 @@ export function Projects() {
                       aria-label={`${t("Code source sur GitHub :")} ${t(project.title)}`}
                       className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
                     >
-                      <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                      <Github className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                     </a>
                   )}
                   <button
@@ -378,7 +383,7 @@ export function Projects() {
                     onClick={() => showDetails(project)}
                     aria-haspopup="dialog"
                     aria-label={`${t("Détails de")} ${t(project.title)}`}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
                   >
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("Détails")}</span>
                     <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
