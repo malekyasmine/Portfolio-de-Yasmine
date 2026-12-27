@@ -95,12 +95,12 @@ export const en: Record<string, string> = {
   "Voir sur GitHub": "View on GitHub",
 
   // Légendes des visuels
-  "Agents reliés par une mémoire partagée": "Agents connected by a shared memory",
+  "Architecture de la mémoire et de l'agent d'analyse": "Architecture of the memory and the analysis agent",
   "Fonctionnement prévu": "Planned workflow",
   "Formulaire de l'application": "Application form",
   "Résultat d'une prédiction": "Prediction result",
   "Courbe ROC du modèle XGBoost": "ROC curve of the XGBoost model",
-  "Revenus par catégorie de produits": "Revenue by product category",
+  "Tableau de bord Power BI": "Power BI dashboard",
 
   // GAIED
   "Mémoire partagée et persistante pour des agents IA scientifiques, fondée sur la provenance et accompagnée d'un agent d'analyse en ligne.":

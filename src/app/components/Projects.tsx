@@ -8,12 +8,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog"
-import gaiedSchema from "../../assets/projects/gaied-schema.webp"
+import gaiedArchitecture from "../../assets/projects/gaied-architecture.webp"
 import ragSchema from "../../assets/projects/rag-schema.webp"
 import churnFormulaire from "../../assets/projects/churn-formulaire.webp"
 import churnResultat from "../../assets/projects/churn-resultat.webp"
 import churnRoc from "../../assets/projects/churn-roc.webp"
-import clientRevenus from "../../assets/projects/client-revenus.webp"
+import clientTableauDeBord from "../../assets/projects/client-tableau-de-bord.webp"
 import lmcsAccueil from "../../assets/projects/lmcs-accueil.webp"
 import lmcsTableauDeBord from "../../assets/projects/lmcs-tableau-de-bord.webp"
 import lmcsStatistiques from "../../assets/projects/lmcs-statistiques.webp"
@@ -54,7 +54,7 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       {
         title: "GAIED",
         screenshots: [
-          { src: gaiedSchema, caption: "Agents reliés par une mémoire partagée" },
+          { src: gaiedArchitecture, caption: "Architecture de la mémoire et de l'agent d'analyse" },
         ],
         description:
           "Mémoire partagée et persistante pour des agents IA scientifiques, fondée sur la provenance et accompagnée d'un agent d'analyse en ligne.",
@@ -110,7 +110,7 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       {
         title: "Analyse du comportement client",
         screenshots: [
-          { src: clientRevenus, caption: "Revenus par catégorie de produits" },
+          { src: clientTableauDeBord, caption: "Tableau de bord Power BI" },
         ],
         description:
           "Analyse des habitudes d'achat de clients, de la préparation des données en Python au tableau de bord Power BI.",
