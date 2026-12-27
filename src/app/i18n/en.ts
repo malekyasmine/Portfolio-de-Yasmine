@@ -16,7 +16,6 @@ export const en: Record<string, string> = {
   Projets: "Projects",
 
   // Accueil
-  "Disponible pour des opportunités": "Open to opportunities",
   "Bonjour, je suis Yasmine": "Hi, I'm Yasmine",
   "Spécialisée en AI automation, je conçois des agents IA qui automatisent les tâches complexes. Passionnée aussi par le frontend, je crée des interfaces claires et agréables à utiliser.":
     "Specialized in AI automation, I design AI agents that automate complex tasks. Also passionate about frontend, I build interfaces that are clear and pleasant to use.",
