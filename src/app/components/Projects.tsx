@@ -232,7 +232,7 @@ function Tags({ tags, small = false }: { tags: string[]; small?: boolean }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className={`${small ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm"} bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md font-mono`}
+          className={`${small ? "px-2 py-0.5 text-xs lg:px-2.5 lg:text-sm" : "px-3 py-1 text-sm"} bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md font-mono`}
         >
           {tag}
         </span>
@@ -340,17 +340,17 @@ export function Projects() {
               transition={{ delay: index * 0.1 }}
               className="group flex flex-col gap-4 p-4 lg:p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
             >
-              <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
+              <div className="flex flex-col gap-4">
                 {project.screenshots && (
                   <img
                     src={project.screenshots[0].src}
                     alt={`${t("Aperçu de")} ${t(project.title)}`}
                     loading="lazy"
-                    className="w-full lg:w-[46%] shrink-0 self-start aspect-video object-cover object-top rounded-lg border border-gray-200 dark:border-gray-700"
+                    className="w-full aspect-video object-cover object-top rounded-lg border border-gray-200 dark:border-gray-700"
                   />
                 )}
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold leading-snug mb-1.5 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <div>
+                  <h3 className="text-xl font-bold leading-snug mb-1.5 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {t(project.title)}
                   </h3>
                   {project.upcoming && (
@@ -358,7 +358,7 @@ export function Projects() {
                       <UpcomingBadge />
                     </div>
                   )}
-                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-sm lg:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
                     {t(project.description)}
                   </p>
                 </div>
