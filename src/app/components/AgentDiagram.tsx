@@ -18,7 +18,7 @@ const HEIGHT = 112
 // x et y : centre de l'icône dans le repère du SVG ; size : largeur de l'icône
 const nodes = [
   { label: "Planification", icon: planification, x: 45, y: 9, size: 13 },
-  { label: "Contrôle humain", icon: humain, x: 86, y: 12, size: 17 },
+  { label: "Contrôle humain", icon: humain, x: 86, y: 11, size: 15 },
   { label: "Mémoire", icon: memoire, x: 12, y: 24, size: 16 },
   { label: "Base de données", icon: base, x: 12, y: 57, size: 13 },
   { label: "Autres agents", icon: agents, x: 88, y: 48, size: 16 },
@@ -74,7 +74,7 @@ export function AgentDiagram() {
         ))}
       </svg>
 
-      <img src={robot} alt="" className="absolute w-[13%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
+      <img src={robot} alt="" className="absolute w-[15%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
       <span className="absolute text-xs @md:text-base font-semibold whitespace-nowrap" style={{ left: "54.5%", top: top(41) }}>
         {t("Agent IA")}
       </span>
