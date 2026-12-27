@@ -19,7 +19,7 @@ const HEIGHT = 112
 const nodes = [
   { label: "Planification", icon: planification, x: 45, y: 9, size: 13 },
   { label: "Contrôle humain", icon: humain, x: 86, y: 11, size: 15 },
-  { label: "Mémoire", icon: memoire, x: 12, y: 24, size: 16 },
+  { label: "Mémoire", icon: memoire, x: 12, y: 24, size: 14 },
   { label: "Base de données", icon: base, x: 12, y: 57, size: 13 },
   { label: "Autres agents", icon: agents, x: 88, y: 48, size: 16 },
   { label: "LLM", icon: llm, x: 13, y: 90, size: 17 },
