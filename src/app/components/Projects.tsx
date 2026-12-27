@@ -8,6 +8,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog"
+import gaiedSchema from "../../assets/projects/gaied-schema.webp"
+import ragSchema from "../../assets/projects/rag-schema.webp"
+import churnFormulaire from "../../assets/projects/churn-formulaire.webp"
+import churnResultat from "../../assets/projects/churn-resultat.webp"
+import churnRoc from "../../assets/projects/churn-roc.webp"
+import clientRevenus from "../../assets/projects/client-revenus.webp"
 import lmcsAccueil from "../../assets/projects/lmcs-accueil.webp"
 import lmcsTableauDeBord from "../../assets/projects/lmcs-tableau-de-bord.webp"
 import lmcsStatistiques from "../../assets/projects/lmcs-statistiques.webp"
@@ -47,6 +53,9 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
     projects: [
       {
         title: "GAIED",
+        screenshots: [
+          { src: gaiedSchema, caption: "Agents reliés par une mémoire partagée" },
+        ],
         description:
           "Mémoire partagée et persistante pour des agents IA scientifiques, fondée sur la provenance et accompagnée d'un agent d'analyse en ligne.",
         details:
@@ -62,6 +71,9 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       },
       {
         title: "Assistant RAG et automatisation IA",
+        screenshots: [
+          { src: ragSchema, caption: "Fonctionnement prévu" },
+        ],
         upcoming: true,
         description:
           "Assistant IA qui répondra aux questions à partir de documents internes et automatisera le traitement des demandes reçues par e-mail.",
@@ -77,6 +89,11 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       },
       {
         title: "Prédiction de churn (Algérie Télécom)",
+        screenshots: [
+          { src: churnFormulaire, caption: "Formulaire de l'application" },
+          { src: churnResultat, caption: "Résultat d'une prédiction" },
+          { src: churnRoc, caption: "Courbe ROC du modèle XGBoost" },
+        ],
         description:
           "Modèle prédictif identifiant les clients susceptibles de résilier leur abonnement, de la préparation des données à l'application de prédiction.",
         details:
@@ -92,6 +109,9 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
       },
       {
         title: "Analyse du comportement client",
+        screenshots: [
+          { src: clientRevenus, caption: "Revenus par catégorie de produits" },
+        ],
         description:
           "Analyse des habitudes d'achat de clients, de la préparation des données en Python au tableau de bord Power BI.",
         details:
@@ -237,22 +257,24 @@ function Gallery({ title, screenshots }: { title: string; screenshots: Screensho
           {t(current.caption)}
         </figcaption>
       </figure>
-      <div className="grid grid-cols-4 gap-2 mt-3">
-        {screenshots.map((screenshot) => (
-          <button
-            key={screenshot.src}
-            type="button"
-            onClick={() => setCurrent(screenshot)}
-            aria-label={`${t("Afficher :")} ${t(screenshot.caption)}`}
-            aria-pressed={screenshot === current}
-            className={`rounded-md overflow-hidden border-2 transition-colors cursor-pointer ${
-              screenshot === current ? "border-blue-600" : "border-transparent hover:border-blue-400"
-            }`}
-          >
-            <img src={screenshot.src} alt="" className="w-full aspect-video object-cover object-top" />
-          </button>
-        ))}
-      </div>
+      {screenshots.length > 1 && (
+        <div className="grid grid-cols-4 gap-2 mt-3">
+          {screenshots.map((screenshot) => (
+            <button
+              key={screenshot.src}
+              type="button"
+              onClick={() => setCurrent(screenshot)}
+              aria-label={`${t("Afficher :")} ${t(screenshot.caption)}`}
+              aria-pressed={screenshot === current}
+              className={`rounded-md overflow-hidden border-2 transition-colors cursor-pointer ${
+                screenshot === current ? "border-blue-600" : "border-transparent hover:border-blue-400"
+              }`}
+            >
+              <img src={screenshot.src} alt="" className="w-full aspect-video object-cover object-top" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

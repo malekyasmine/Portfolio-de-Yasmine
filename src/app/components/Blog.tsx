@@ -1,5 +1,8 @@
 import { motion } from "motion/react"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
+import snnImage from "../../assets/articles/snn.webp"
+import nasImage from "../../assets/articles/nas.webp"
+import gcpImage from "../../assets/articles/gcp.webp"
 import { useLanguage } from "../i18n/LanguageProvider"
 
 export function Blog() {
@@ -11,7 +14,7 @@ export function Blog() {
       date: "12 février 2026", 
       readTime: "6 min",
       category: "HPC",
-      image: "gradient-1",
+      image: snnImage,
       link: "https://drive.google.com/file/d/1hM5xSWYRDTNy4XZ6lwajRByg67Jdbkp-/view?usp=sharing"
     },
     {
@@ -20,7 +23,7 @@ export function Blog() {
       date: "3 juin 2026",
       readTime: "8 min",
       category: "HW-NAS",
-      image: "gradient-2",
+      image: nasImage,
       link: "https://drive.google.com/file/d/1KmtIpSypDl9UdToJW95gT3qK8E0r9zxC/view?usp=sharing"
     },
     {
@@ -29,16 +32,10 @@ export function Blog() {
       date: "25 mai 2026 (en cours)",
       readTime: "",
       category: "GCP",
-      image: "gradient-3",
+      image: gcpImage,
       link: "https://drive.google.com/file/d/1sH4PzxdYNocqkZCmxbeupzJFSCTjEuza/view?usp=sharing"
     },
   ]
-
-  const gradients = {
-    "gradient-1": "from-blue-500 to-cyan-500",
-    "gradient-2": "from-purple-500 to-pink-500",
-    "gradient-3": "from-orange-500 to-red-500",
-  }
 
   return (
     <section className="py-24 px-4 bg-gray-50 dark:bg-gray-900">
@@ -65,8 +62,8 @@ export function Blog() {
               transition={{ delay: index * 0.1 }}
               className="group bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-blue-500 dark:hover:border-blue-500 transition-all cursor-pointer"
             >
-              <div className={`h-48 bg-gradient-to-br ${gradients[post.image as keyof typeof gradients]} relative overflow-hidden`}>
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+              <div className="relative">
+                <img src={post.image} alt="" loading="lazy" className="w-full aspect-video object-cover" />
                 <div className="absolute top-4 left-4">
                   <span className="px-3 py-1 bg-white/90 dark:bg-gray-900/90 text-gray-900 dark:text-white text-xs font-semibold rounded-full">
                     {post.category}

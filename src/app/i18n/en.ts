@@ -94,6 +94,14 @@ export const en: Record<string, string> = {
   "Technologies envisagées": "Planned technologies",
   "Voir sur GitHub": "View on GitHub",
 
+  // Légendes des visuels
+  "Agents reliés par une mémoire partagée": "Agents connected by a shared memory",
+  "Fonctionnement prévu": "Planned workflow",
+  "Formulaire de l'application": "Application form",
+  "Résultat d'une prédiction": "Prediction result",
+  "Courbe ROC du modèle XGBoost": "ROC curve of the XGBoost model",
+  "Revenus par catégorie de produits": "Revenue by product category",
+
   // GAIED
   "Mémoire partagée et persistante pour des agents IA scientifiques, fondée sur la provenance et accompagnée d'un agent d'analyse en ligne.":
     "Shared, persistent memory for scientific AI agents, built on provenance and paired with an online analysis agent.",
