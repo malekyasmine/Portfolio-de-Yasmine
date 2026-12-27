@@ -57,13 +57,13 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 pr-20 py-4">
         <div className="flex items-center justify-between">
-          <a href="#hero" aria-label="Retour à l'accueil" className="shrink-0 -my-2 rounded-full">
+          <a href="#hero" aria-label="Retour à l'accueil" className="shrink-0 -my-2.5 rounded-full">
             <img
               src={photo}
               alt="Yasmine Malek"
-              width={48}
-              height={48}
-              className="w-12 h-12 rounded-full object-cover ring-2 ring-blue-500/70"
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-full object-cover ring-2 ring-blue-500/70"
             />
           </a>
 
