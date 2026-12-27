@@ -6,9 +6,9 @@ export function Blog() {
   const { t } = useLanguage()
   const posts = [
     {
-      title: "SNN: Stratégie de parallélisation optimisée sur GPU",
+      title: "SNN : Stratégie de parallélisation optimisée sur GPU",
       excerpt: "Conception et implémentation d'une stratégie de parallélisation CUDA avancée pour un réseau de neurones à couche cachée unique.",
-      date: "12 Février 2026", 
+      date: "12 février 2026", 
       readTime: "6 min",
       category: "HPC",
       image: "gradient-1",
@@ -17,16 +17,16 @@ export function Blog() {
     {
       title: "CNN : Recherche d'Architecture Hardware-Aware",
       excerpt: "Implémentation d'une approche hybride à base de population pour l'optimisation multi-objectif (MOO). Application au benchmark NAS-Bench-201",
-      date: "3 Juin 2026",
+      date: "3 juin 2026",
       readTime: "8 min",
       category: "HW-NAS",
       image: "gradient-2",
       link: "https://drive.google.com/file/d/1KmtIpSypDl9UdToJW95gT3qK8E0r9zxC/view?usp=sharing"
     },
     {
-      title: "GCP: Résolution du problème de coloration de graphes",
-      excerpt: "Implementation et revue sur les différentes téchniques d'optimisations (B&B, heuristiques, métaheuristiques, RL) appliqué au GCP",
-      date: "25 Mai 2026 (en cours)",
+      title: "GCP : Résolution du problème de coloration de graphes",
+      excerpt: "Implémentation et revue de différentes techniques d'optimisation (B&B, heuristiques, métaheuristiques, RL) appliquées au GCP",
+      date: "25 mai 2026 (en cours)",
       readTime: "",
       category: "GCP",
       image: "gradient-3",

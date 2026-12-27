@@ -58,6 +58,7 @@ const categories: SkillCategory[] = [
       { name: "Scikit-learn", logo: scikitlearnLogo },
       { name: "TensorFlow", logo: tensorflowLogo },
       { name: "XGBoost" },
+      { name: "CUDA" },
       { name: "PyTorch", logo: pytorchLogo },
       { name: "Keras", logo: kerasLogo },
       { name: "Transformers" },

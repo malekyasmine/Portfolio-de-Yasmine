@@ -213,23 +213,23 @@ export const en: Record<string, string> = {
   // Articles
   "Travaux & Articles": "Work & Articles",
   "Lire l'article": "Read the article",
-  "SNN: Stratégie de parallélisation optimisée sur GPU": "SNN: Optimized GPU Parallelization Strategy",
+  "SNN : Stratégie de parallélisation optimisée sur GPU": "SNN: Optimized GPU Parallelization Strategy",
   "Conception et implémentation d'une stratégie de parallélisation CUDA avancée pour un réseau de neurones à couche cachée unique.":
     "Design and implementation of an advanced CUDA parallelization strategy for a single-hidden-layer neural network.",
-  "12 Février 2026": "February 12, 2026",
+  "12 février 2026": "February 12, 2026",
   "CNN : Recherche d'Architecture Hardware-Aware": "CNN: Hardware-Aware Architecture Search",
   "Implémentation d'une approche hybride à base de population pour l'optimisation multi-objectif (MOO). Application au benchmark NAS-Bench-201":
     "Implementation of a hybrid population-based approach to multi-objective optimization (MOO). Applied to the NAS-Bench-201 benchmark",
-  "3 Juin 2026": "June 3, 2026",
-  "GCP: Résolution du problème de coloration de graphes": "GCP: Solving the Graph Coloring Problem",
-  "Implementation et revue sur les différentes téchniques d'optimisations (B&B, heuristiques, métaheuristiques, RL) appliqué au GCP":
+  "3 juin 2026": "June 3, 2026",
+  "GCP : Résolution du problème de coloration de graphes": "GCP: Solving the Graph Coloring Problem",
+  "Implémentation et revue de différentes techniques d'optimisation (B&B, heuristiques, métaheuristiques, RL) appliquées au GCP":
     "Implementation and review of different optimization techniques (B&B, heuristics, metaheuristics, RL) applied to the GCP",
-  "25 Mai 2026 (en cours)": "May 25, 2026 (in progress)",
+  "25 mai 2026 (en cours)": "May 25, 2026 (in progress)",
 
   // Appel à l'action
   "Travaillons Ensemble": "Let's Work Together",
-  "Vous recherchez une data scientist passionnée pour votre équipe ou votre projet? Discutons de comment mes compétences peuvent contribuer à vos objectifs.":
-    "Looking for a passionate data scientist for your team or project? Let's talk about how my skills can support your goals.",
+  "Vous recherchez une AI Engineer passionnée pour votre équipe ou votre projet ? Discutons de comment mes compétences peuvent contribuer à vos objectifs.":
+    "Looking for a passionate AI Engineer for your team or project? Let's talk about how my skills can support your goals.",
   "Me Contacter": "Contact Me",
   "Télécharger CV": "Download CV",
   "Temps de Réponse": "Response Time",

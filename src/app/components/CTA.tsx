@@ -21,11 +21,12 @@ export function CTA() {
             {t("Travaillons Ensemble")}
           </h2>
           <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            {t("Vous recherchez une data scientist passionnée pour votre équipe ou votre projet? Discutons de comment mes compétences peuvent contribuer à vos objectifs.")}
+            {t("Vous recherchez une AI Engineer passionnée pour votre équipe ou votre projet ? Discutons de comment mes compétences peuvent contribuer à vos objectifs.")}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <motion.button
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold flex items-center gap-2 shadow-xl hover:shadow-2xl transition-shadow"
@@ -33,7 +34,7 @@ export function CTA() {
               <Mail className="w-5 h-5" />
               {t("Me Contacter")}
               <ArrowRight className="w-5 h-5" />
-            </motion.button>
+            </motion.a>
 
             <motion.a
   href="https://drive.google.com/file/d/1E9I9RIEynTtN-547TX9DAPhIJACz9P-0/view?usp=sharing"   // chemin vers ton fichier (public/)
@@ -47,17 +48,17 @@ export function CTA() {
 </motion.a>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-8 pt-8 border-t border-white/20">
+          <div className="mt-12 grid grid-cols-3 gap-2 sm:gap-8 pt-8 border-t border-white/20">
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-1">100%</div>
+              <div className="text-xl sm:text-3xl font-bold text-white mb-1">100%</div>
               <div className="text-sm text-blue-100">Remote Ready</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-1">48h</div>
+              <div className="text-xl sm:text-3xl font-bold text-white mb-1">48h</div>
               <div className="text-sm text-blue-100">{t("Temps de Réponse")}</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-1">AR/FR/EN</div>
+              <div className="text-xl sm:text-3xl font-bold text-white mb-1">AR/FR/EN</div>
               <div className="text-sm text-blue-100">{t("Trilingue")}</div>
             </div>
           </div>
