@@ -1,8 +1,8 @@
 import { motion } from "motion/react"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
-import snnImage from "../../assets/articles/snn.webp"
-import nasImage from "../../assets/articles/nas.webp"
-import gcpImage from "../../assets/articles/gcp.webp"
+import snnImage from "../../assets/articles/article-snn.webp"
+import nasImage from "../../assets/articles/article-hw-nas.webp"
+import gcpImage from "../../assets/articles/article-gcp.webp"
 import { useLanguage } from "../i18n/LanguageProvider"
 
 export function Blog() {
@@ -62,20 +62,21 @@ export function Blog() {
               transition={{ delay: index * 0.1 }}
               className="group bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-blue-500 dark:hover:border-blue-500 transition-all cursor-pointer"
             >
-              <div className="relative">
-                <img src={post.image} alt="" loading="lazy" className="w-full aspect-video object-cover" />
-                <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 bg-white/90 dark:bg-gray-900/90 text-gray-900 dark:text-white text-xs font-semibold rounded-full">
-                    {post.category}
-                  </span>
-                </div>
-              </div>
+              <img
+                src={post.image}
+                alt={`${t("Première page de l'article :")} ${t(post.title)}`}
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover object-top border-b border-gray-200 dark:border-gray-700"
+              />
 
               <div className="p-6">
-                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-3">
+                <div className="flex items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400 mb-3">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
                     {t(post.date)}
+                  </span>
+                  <span className="px-3 py-1 text-xs font-semibold whitespace-nowrap rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                    {post.category}
                   </span>
                   {/* <span className="flex items-center gap-1">
                     <Clock className="w-4 h-4" />

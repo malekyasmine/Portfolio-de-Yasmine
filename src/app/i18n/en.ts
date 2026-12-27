@@ -221,6 +221,7 @@ export const en: Record<string, string> = {
   // Articles
   "Travaux & Articles": "Work & Articles",
   "Lire l'article": "Read the article",
+  "Première page de l'article :": "First page of the article:",
   "SNN : Stratégie de parallélisation optimisée sur GPU": "SNN: Optimized GPU Parallelization Strategy",
   "Conception et implémentation d'une stratégie de parallélisation CUDA avancée pour un réseau de neurones à couche cachée unique.":
     "Design and implementation of an advanced CUDA parallelization strategy for a single-hidden-layer neural network.",
