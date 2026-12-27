@@ -37,35 +37,3 @@
     display: none;
   }
 }
-
-/* Schéma d'agents IA du hero : chaque bloc reçoit sa couleur dans --node */
-.agent-node {
-  border: 1px solid color-mix(in srgb, var(--node) 70%, transparent);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--node) 35%, transparent);
-}
-
-.agent-node-main {
-  border: 2px solid var(--node);
-  box-shadow: 0 0 10px var(--node), 0 0 32px color-mix(in srgb, var(--node) 60%, transparent);
-}
-
-/* Trait de lumière qui parcourt chaque ligne */
-.agent-pulse {
-  stroke-linecap: round;
-  stroke-dasharray: 8 200;
-  stroke-dashoffset: 8;
-  animation: agent-pulse 3s linear infinite;
-}
-
-@keyframes agent-pulse {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .agent-pulse {
-    animation: none;
-    stroke-dashoffset: -46;
-  }
-}
