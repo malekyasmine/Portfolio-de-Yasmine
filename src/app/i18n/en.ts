@@ -222,17 +222,20 @@ export const en: Record<string, string> = {
   "Travaux & Articles": "Work & Articles",
   "Lire l'article": "Read the article",
   "Première page de l'article :": "First page of the article:",
-  "SNN : Stratégie de parallélisation optimisée sur GPU": "SNN: Optimized GPU Parallelization Strategy",
-  "Conception et implémentation d'une stratégie de parallélisation CUDA avancée pour un réseau de neurones à couche cachée unique.":
-    "Design and implementation of an advanced CUDA parallelization strategy for a single-hidden-layer neural network.",
+  "Réseau de neurones sur GPU : parallélisation optimisée avec CUDA":
+    "Neural Network on GPU: Optimized Parallelization with CUDA",
+  "Nouvelle stratégie CUDA pour un réseau à une seule couche cachée : jusqu'à 58 fois plus rapide que la version de base. Travail en équipe.":
+    "New CUDA strategy for a single-hidden-layer network: up to 58 times faster than the baseline. Team project.",
   "12 février 2026": "February 12, 2026",
-  "CNN : Recherche d'Architecture Hardware-Aware": "CNN: Hardware-Aware Architecture Search",
-  "Implémentation d'une approche hybride à base de population pour l'optimisation multi-objectif (MOO). Application au benchmark NAS-Bench-201":
-    "Implementation of a hybrid population-based approach to multi-objective optimization (MOO). Applied to the NAS-Bench-201 benchmark",
+  "EvoSCA-D : recherche d'architectures de CNN adaptées au matériel":
+    "EvoSCA-D: Hardware-Aware CNN Architecture Search",
+  "Algorithme évolutionnaire multi-objectif testé sur NAS-Bench-201 : 43,3 % d'architectures évaluées en moins que NSGA-II. Travail en équipe.":
+    "Multi-objective evolutionary algorithm tested on NAS-Bench-201: 43.3% fewer architecture evaluations than NSGA-II. Team project.",
   "3 juin 2026": "June 3, 2026",
-  "GCP : Résolution du problème de coloration de graphes": "GCP: Solving the Graph Coloring Problem",
-  "Implémentation et revue de différentes techniques d'optimisation (B&B, heuristiques, métaheuristiques, RL) appliquées au GCP":
-    "Implementation and review of different optimization techniques (B&B, heuristics, metaheuristics, RL) applied to the GCP",
+  "Green ACS : coloration de graphes économe en énergie":
+    "Green ACS: Energy-Efficient Graph Coloring",
+  "Algorithme de colonie de fourmis : 91,9 % d'énergie en moins que la version de référence, pour 1,11 % de couleurs en plus en moyenne. Travail en équipe.":
+    "Ant colony algorithm: 91.9% less energy than the reference version, for 1.11% more colors on average. Team project.",
   "25 mai 2026 (en cours)": "May 25, 2026 (in progress)",
 
   // Appel à l'action

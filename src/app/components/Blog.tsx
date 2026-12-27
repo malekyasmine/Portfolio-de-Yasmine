@@ -9,8 +9,8 @@ export function Blog() {
   const { t } = useLanguage()
   const posts = [
     {
-      title: "SNN : Stratégie de parallélisation optimisée sur GPU",
-      excerpt: "Conception et implémentation d'une stratégie de parallélisation CUDA avancée pour un réseau de neurones à couche cachée unique.",
+      title: "Réseau de neurones sur GPU : parallélisation optimisée avec CUDA",
+      excerpt: "Nouvelle stratégie CUDA pour un réseau à une seule couche cachée : jusqu'à 58 fois plus rapide que la version de base. Travail en équipe.",
       date: "12 février 2026", 
       readTime: "6 min",
       category: "HPC",
@@ -18,8 +18,8 @@ export function Blog() {
       link: "https://drive.google.com/file/d/1hM5xSWYRDTNy4XZ6lwajRByg67Jdbkp-/view?usp=sharing"
     },
     {
-      title: "CNN : Recherche d'Architecture Hardware-Aware",
-      excerpt: "Implémentation d'une approche hybride à base de population pour l'optimisation multi-objectif (MOO). Application au benchmark NAS-Bench-201",
+      title: "EvoSCA-D : recherche d'architectures de CNN adaptées au matériel",
+      excerpt: "Algorithme évolutionnaire multi-objectif testé sur NAS-Bench-201 : 43,3 % d'architectures évaluées en moins que NSGA-II. Travail en équipe.",
       date: "3 juin 2026",
       readTime: "8 min",
       category: "HW-NAS",
@@ -27,8 +27,8 @@ export function Blog() {
       link: "https://drive.google.com/file/d/1KmtIpSypDl9UdToJW95gT3qK8E0r9zxC/view?usp=sharing"
     },
     {
-      title: "GCP : Résolution du problème de coloration de graphes",
-      excerpt: "Implémentation et revue de différentes techniques d'optimisation (B&B, heuristiques, métaheuristiques, RL) appliquées au GCP",
+      title: "Green ACS : coloration de graphes économe en énergie",
+      excerpt: "Algorithme de colonie de fourmis : 91,9 % d'énergie en moins que la version de référence, pour 1,11 % de couleurs en plus en moyenne. Travail en équipe.",
       date: "25 mai 2026 (en cours)",
       readTime: "",
       category: "GCP",
@@ -88,7 +88,7 @@ export function Blog() {
                   {t(post.title)}
                 </h3>
 
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
                   {t(post.excerpt)}
                 </p>
 
