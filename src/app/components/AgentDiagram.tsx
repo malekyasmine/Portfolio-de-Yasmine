@@ -29,12 +29,12 @@ const nodes = [
 ]
 
 const arrows = [
-  { d: "M46.5 39 L45.3 22.5" },
-  { d: "M37.5 43.5 L22 30" },
-  { d: "M58 48.5 L78 47.5" },
-  { d: "M39 57 L20 81" },
-  { d: "M55.5 56 L80 76" },
-  { d: "M48 60 L50.3 74.5" },
+  { d: "M46.6 41 L45.3 22.5" },
+  { d: "M39.5 44.5 L22 30" },
+  { d: "M55.5 48.8 L78 47.7" },
+  { d: "M41 55 L20 81" },
+  { d: "M53.5 54.5 L80 76" },
+  { d: "M47.8 57.5 L50.3 74.5" },
   { d: "M76 12 L55 9.5" },
   { d: "M12 38 L12 48", dashed: true },
 ]
@@ -72,8 +72,8 @@ export function AgentDiagram() {
         ))}
       </svg>
 
-      <img src={robot} alt="" className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
-      <span className="absolute text-xs @md:text-base font-semibold whitespace-nowrap" style={{ left: "57%", top: top(39.5) }}>
+      <img src={robot} alt="" className="absolute w-[13%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
+      <span className="absolute text-xs @md:text-base font-semibold whitespace-nowrap" style={{ left: "54.5%", top: top(41) }}>
         Agent IA
       </span>
 
