@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { motion } from "motion/react"
-import { Github, ArrowUpRight, Brain, Code2 } from "lucide-react"
+import { Github, ArrowUpRight } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -46,10 +46,9 @@ type Project = {
   upcoming?: boolean
 }
 
-const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = [
+const categories: { name: string; projects: Project[] }[] = [
   {
     name: "AI Engineering",
-    icon: Brain,
     projects: [
       {
         title: "GAIED",
@@ -130,7 +129,6 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
   },
   {
     name: "Software Development",
-    icon: Code2,
     projects: [
       {
         title: "Insight LMCS",
@@ -308,7 +306,6 @@ export function Projects() {
 
           <div className="flex flex-wrap gap-3" role="group" aria-label={t("Filtrer les projets par catégorie")}>
             {categories.map((category) => {
-              const Icon = category.icon
               const isActive = category === activeCategory
               return (
                 <button
@@ -316,13 +313,12 @@ export function Projects() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-lg border font-medium transition-colors cursor-pointer ${
+                  className={`px-5 py-2.5 rounded-lg border font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "bg-blue-600 border-blue-600 text-white"
                       : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 dark:hover:border-blue-500"
                   }`}
                 >
-                  <Icon className="w-5 h-5" />
                   {category.name}
                 </button>
               )
