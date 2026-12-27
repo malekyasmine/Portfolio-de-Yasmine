@@ -1,4 +1,5 @@
 import { motion } from "motion/react"
+import { AgentDiagram } from "./AgentDiagram"
 
 export function Hero() {
   return (
@@ -9,7 +10,7 @@ export function Hero() {
       {/* Subtle gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 dark:from-blue-500/10 dark:to-cyan-500/10" />
 
-      <div className="max-w-3xl mx-auto relative z-10 text-center">
+      <div className="w-full max-w-5xl mx-auto relative z-10 grid md:grid-cols-2 gap-12 items-center text-center md:text-left">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -27,12 +28,12 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed text-balance">
+          <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed text-pretty">
             Spécialisée en AI automation, je conçois des agents IA qui automatisent les tâches complexes.
             Passionnée aussi par le frontend, je crée des interfaces claires et agréables à utiliser.
           </p>
 
-          <div className="flex justify-center gap-4">
+          <div className="flex justify-center md:justify-start gap-4">
             <a href="#projects" className="px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg hover:opacity-90 transition-opacity font-medium inline-flex items-center gap-2">
               Voir mes projets
               <span className="text-lg">→</span>
@@ -42,6 +43,14 @@ export function Hero() {
             </a>
           </div>
 
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <AgentDiagram />
         </motion.div>
       </div>
     </section>
