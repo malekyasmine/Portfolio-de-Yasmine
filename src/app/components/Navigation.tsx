@@ -1,6 +1,7 @@
 import { motion } from "motion/react"
 import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
+import photo from "../../assets/profile/yasmine.webp"
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
@@ -56,8 +57,14 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 pr-20 py-4">
         <div className="flex items-center justify-between">
-          <a href="#hero" className="font-bold text-xl text-gray-900 dark:text-white font-mono">
-            
+          <a href="#hero" aria-label="Retour à l'accueil" className="shrink-0 -my-2 rounded-full">
+            <img
+              src={photo}
+              alt="Yasmine Malek"
+              width={48}
+              height={48}
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-blue-500/70"
+            />
           </a>
 
           <div className="hidden md:flex items-center gap-1">
