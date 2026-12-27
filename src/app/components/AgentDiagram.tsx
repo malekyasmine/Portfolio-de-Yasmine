@@ -9,7 +9,6 @@ import llm from "../../assets/agent/llm.svg"
 import memoire from "../../assets/agent/memoire.svg"
 import planification from "../../assets/agent/planification.svg"
 import robot from "../../assets/agent/robot.svg"
-import valide from "../../assets/agent/valide.svg"
 import web from "../../assets/agent/web.svg"
 
 const WIDTH = 100
@@ -30,12 +29,12 @@ const nodes = [
 ]
 
 const arrows = [
-  { d: "M46 37 L45 22.5" },
-  { d: "M37 43 L22 30" },
-  { d: "M60 47.5 L78 47" },
-  { d: "M37 57 L20 81" },
-  { d: "M58 56 L80 76" },
-  { d: "M48 62 L50 75" },
+  { d: "M46.5 39 L45.3 22.5" },
+  { d: "M37.5 43.5 L22 30" },
+  { d: "M58 48.5 L78 47.5" },
+  { d: "M39 57 L20 81" },
+  { d: "M55.5 56 L80 76" },
+  { d: "M48 60 L50.3 74.5" },
   { d: "M76 12 L55 9.5" },
   { d: "M12 38 L12 48", dashed: true },
 ]
@@ -73,11 +72,10 @@ export function AgentDiagram() {
         ))}
       </svg>
 
-      <img src={robot} alt="" className="absolute w-[25%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
-      <span className="absolute text-xs @md:text-base font-semibold whitespace-nowrap" style={{ left: "61%", top: top(37.5) }}>
+      <img src={robot} alt="" className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
+      <span className="absolute text-xs @md:text-base font-semibold whitespace-nowrap" style={{ left: "57%", top: top(39.5) }}>
         Agent IA
       </span>
-      <img src={valide} alt="" className="absolute w-[6%] -translate-x-1/2 -translate-y-1/2" style={{ left: "66%", top: top(5) }} />
 
       {nodes.map(({ label, icon, x, y, size }) => (
         <div
