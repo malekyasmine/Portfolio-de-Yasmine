@@ -1,5 +1,5 @@
 import { motion } from "motion/react"
-import schemaAgents from "../../assets/hero/schema-agents.webp"
+import { AgentDiagram } from "./AgentDiagram"
 
 export function Hero() {
   return (
@@ -50,20 +50,7 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {/* Page de carnet scotchée, légèrement de travers */}
-          <div className="relative w-full max-w-[29rem] mx-auto rotate-2">
-            <img
-              src={schemaAgents}
-              width={1120}
-              height={1240}
-              alt="Croquis d'un système d'agents IA : un orchestrateur répartit une demande entre trois agents (recherche, analyse, code), reliés à une mémoire, un LLM, des documents et des outils"
-              className="w-full h-auto drop-shadow-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -top-3 left-[42%] w-24 h-7 -rotate-6 bg-amber-100/60 backdrop-blur-[1px] shadow-sm"
-            />
-          </div>
+          <AgentDiagram />
         </motion.div>
       </div>
     </section>
