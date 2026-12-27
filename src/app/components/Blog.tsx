@@ -1,7 +1,9 @@
 import { motion } from "motion/react"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 export function Blog() {
+  const { t } = useLanguage()
   const posts = [
     {
       title: "SNN: Stratégie de parallélisation optimisée sur GPU",
@@ -48,7 +50,7 @@ export function Blog() {
           className="mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Travaux & Articles
+            {t("Travaux & Articles")}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
@@ -76,7 +78,7 @@ export function Blog() {
                 <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-3">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
-                    {post.date}
+                    {t(post.date)}
                   </span>
                   {/* <span className="flex items-center gap-1">
                     <Clock className="w-4 h-4" />
@@ -85,17 +87,17 @@ export function Blog() {
                 </div>
 
                 <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {post.title}
+                  {t(post.title)}
                 </h3>
 
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
-                  {post.excerpt}
+                  {t(post.excerpt)}
                 </p>
 
                 <a href={post.link} className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium text-sm group-hover:gap-3 transition-all"
                 target="_blank"
   rel="noopener noreferrer">
-                  Lire l'article
+                  {t("Lire l'article")}
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>

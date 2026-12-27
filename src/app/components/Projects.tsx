@@ -23,6 +23,7 @@ import ecommerceLookbook from "../../assets/projects/ecommerce-lookbook.webp"
 import healthcareAccueil from "../../assets/projects/healthcare-accueil.webp"
 import healthcareResultats from "../../assets/projects/healthcare-resultats.webp"
 import healthcareFacturation from "../../assets/projects/healthcare-facturation.webp"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 type Screenshot = { src: string; caption: string }
 
@@ -197,9 +198,10 @@ const categories: { name: string; icon: typeof Brain; projects: Project[] }[] = 
 ]
 
 function UpcomingBadge() {
+  const { t } = useLanguage()
   return (
     <span className="self-start px-3 py-1 text-xs font-medium rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
-      À venir
+      {t("À venir")}
     </span>
   )
 }
@@ -220,6 +222,7 @@ function Tags({ tags }: { tags: string[] }) {
 }
 
 function Gallery({ title, screenshots }: { title: string; screenshots: Screenshot[] }) {
+  const { t } = useLanguage()
   const [current, setCurrent] = useState(screenshots[0])
 
   return (
@@ -227,11 +230,11 @@ function Gallery({ title, screenshots }: { title: string; screenshots: Screensho
       <figure>
         <img
           src={current.src}
-          alt={`${title} : ${current.caption}`}
+          alt={`${title} - ${t(current.caption)}`}
           className="w-full aspect-video object-contain rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-900"
         />
         <figcaption className="mt-2 text-sm text-center text-gray-600 dark:text-gray-400">
-          {current.caption}
+          {t(current.caption)}
         </figcaption>
       </figure>
       <div className="grid grid-cols-4 gap-2 mt-3">
@@ -240,7 +243,7 @@ function Gallery({ title, screenshots }: { title: string; screenshots: Screensho
             key={screenshot.src}
             type="button"
             onClick={() => setCurrent(screenshot)}
-            aria-label={`Afficher : ${screenshot.caption}`}
+            aria-label={`${t("Afficher :")} ${t(screenshot.caption)}`}
             aria-pressed={screenshot === current}
             className={`rounded-md overflow-hidden border-2 transition-colors cursor-pointer ${
               screenshot === current ? "border-blue-600" : "border-transparent hover:border-blue-400"
@@ -255,6 +258,7 @@ function Gallery({ title, screenshots }: { title: string; screenshots: Screensho
 }
 
 export function Projects() {
+  const { t } = useLanguage()
   const [activeCategory, setActiveCategory] = useState(categories[0])
   const [selected, setSelected] = useState<Project | null>(null)
   const [open, setOpen] = useState(false)
@@ -275,12 +279,12 @@ export function Projects() {
           className="mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Projets Sélectionnés
+            {t("Projets Sélectionnés")}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="flex flex-wrap gap-3 mb-10" role="group" aria-label="Filtrer les projets par catégorie">
+        <div className="flex flex-wrap gap-3 mb-10" role="group" aria-label={t("Filtrer les projets par catégorie")}>
           {categories.map((category) => {
             const Icon = category.icon
             const isActive = category === activeCategory
@@ -316,14 +320,14 @@ export function Projects() {
               {project.screenshots && (
                 <img
                   src={project.screenshots[0].src}
-                  alt={`Aperçu de ${project.title}`}
+                  alt={`${t("Aperçu de")} ${t(project.title)}`}
                   loading="lazy"
                   className="w-full aspect-video object-cover object-top border-b border-gray-200 dark:border-gray-700"
                 />
               )}
               <div className="flex flex-col flex-1 p-6 md:p-8">
                 <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {project.title}
+                  {t(project.title)}
                 </h3>
                 {project.upcoming && (
                   <div className="flex mb-3">
@@ -331,7 +335,7 @@ export function Projects() {
                   </div>
                 )}
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                  {project.description}
+                  {t(project.description)}
                 </p>
                 <Tags tags={project.tags} />
 
@@ -341,7 +345,7 @@ export function Projects() {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Code source de ${project.title} sur GitHub`}
+                      aria-label={`${t("Code source sur GitHub :")} ${t(project.title)}`}
                       className="p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors"
                     >
                       <Github className="w-5 h-5 text-gray-600 dark:text-gray-400" />
@@ -351,10 +355,10 @@ export function Projects() {
                     type="button"
                     onClick={() => showDetails(project)}
                     aria-haspopup="dialog"
-                    aria-label={`Détails de ${project.title}`}
+                    aria-label={`${t("Détails de")} ${t(project.title)}`}
                     className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-colors cursor-pointer"
                   >
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Détails</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("Détails")}</span>
                     <ArrowUpRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                   </button>
                 </div>
@@ -369,27 +373,27 @@ export function Projects() {
           <DialogContent className="max-h-[85vh] overflow-y-auto gap-6 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 md:p-8 sm:max-w-2xl">
             <DialogHeader className="text-left">
               <DialogTitle className="pr-8 text-2xl leading-tight font-bold text-gray-900 dark:text-white">
-                {selected.title}
+                {t(selected.title)}
               </DialogTitle>
               {selected.upcoming && <UpcomingBadge />}
               <DialogDescription className="text-base leading-relaxed text-gray-600 dark:text-gray-400">
-                {selected.details}
+                {t(selected.details)}
               </DialogDescription>
             </DialogHeader>
 
             {selected.screenshots && (
-              <Gallery key={selected.title} title={selected.title} screenshots={selected.screenshots} />
+              <Gallery key={selected.title} title={t(selected.title)} screenshots={selected.screenshots} />
             )}
 
             <div>
               <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">
-                {selected.upcoming ? "Fonctionnalités prévues" : "Points clés"}
+                {t(selected.upcoming ? "Fonctionnalités prévues" : "Points clés")}
               </h4>
               <ul className="space-y-2">
                 {selected.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start text-gray-600 dark:text-gray-400">
                     <span className="text-blue-600 mr-2">▸</span>
-                    {highlight}
+                    {t(highlight)}
                   </li>
                 ))}
               </ul>
@@ -397,7 +401,7 @@ export function Projects() {
 
             <div>
               <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">
-                {selected.upcoming ? "Technologies envisagées" : "Technologies"}
+                {t(selected.upcoming ? "Technologies envisagées" : "Technologies")}
               </h4>
               <Tags tags={selected.tags} />
             </div>
@@ -410,7 +414,7 @@ export function Projects() {
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors justify-self-start"
               >
                 <Github className="w-4 h-4" />
-                Voir sur GitHub
+                {t("Voir sur GitHub")}
               </a>
             )}
           </DialogContent>

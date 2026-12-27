@@ -1,7 +1,9 @@
 import { motion } from "motion/react"
 import { Download, Mail, ArrowRight } from "lucide-react"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 export function CTA() {
+  const { t } = useLanguage()
   return (
     <section className="py-24 px-4 relative overflow-hidden">
       {/* Background */}
@@ -16,11 +18,10 @@ export function CTA() {
           className="text-center"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-            Travaillons Ensemble
+            {t("Travaillons Ensemble")}
           </h2>
           <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Vous recherchez une data scientist passionnée pour votre équipe ou votre projet?
-            Discutons de comment mes compétences peuvent contribuer à vos objectifs.
+            {t("Vous recherchez une data scientist passionnée pour votre équipe ou votre projet? Discutons de comment mes compétences peuvent contribuer à vos objectifs.")}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -30,7 +31,7 @@ export function CTA() {
               className="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold flex items-center gap-2 shadow-xl hover:shadow-2xl transition-shadow"
             >
               <Mail className="w-5 h-5" />
-              Me Contacter
+              {t("Me Contacter")}
               <ArrowRight className="w-5 h-5" />
             </motion.button>
 
@@ -42,7 +43,7 @@ export function CTA() {
   className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg font-semibold flex items-center gap-2 hover:bg-white/10 transition-colors"
 >
   <Download className="w-5 h-5" />
-  Télécharger CV
+  {t("Télécharger CV")}
 </motion.a>
           </div>
 
@@ -53,11 +54,11 @@ export function CTA() {
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-white mb-1">48h</div>
-              <div className="text-sm text-blue-100">Temps de Réponse</div>
+              <div className="text-sm text-blue-100">{t("Temps de Réponse")}</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-white mb-1">AR/FR/EN</div>
-              <div className="text-sm text-blue-100">Trilingue</div>
+              <div className="text-sm text-blue-100">{t("Trilingue")}</div>
             </div>
           </div>
         </motion.div>

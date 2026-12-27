@@ -10,6 +10,7 @@ import memoire from "../../assets/agent/memoire.svg"
 import planification from "../../assets/agent/planification.svg"
 import robot from "../../assets/agent/robot.svg"
 import web from "../../assets/agent/web.svg"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 const WIDTH = 100
 const HEIGHT = 112
@@ -42,10 +43,11 @@ const arrows = [
 const top = (y: number) => `${(y / HEIGHT) * 100}%`
 
 export function AgentDiagram() {
+  const { t } = useLanguage()
   return (
     <div
       role="img"
-      aria-label="Schéma d'un agent IA relié à une mémoire, un LLM, des outils (API, web, code), d'autres agents, une interface et une planification sous contrôle humain"
+      aria-label={t("Schéma d'un agent IA relié à une mémoire, un LLM, des outils (API, web, code), d'autres agents, une interface et une planification sous contrôle humain")}
       className="@container relative w-full max-w-[30rem] mx-auto text-gray-800 dark:text-gray-100"
       style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
     >
@@ -58,7 +60,7 @@ export function AgentDiagram() {
         className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-0.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[11px] @md:text-sm font-semibold"
         style={{ left: "51%", top: top(78) }}
       >
-        Outils
+        {t("Outils")}
       </span>
 
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} fill="none" stroke="currentColor" aria-hidden="true" className="absolute inset-0 w-full h-full">
@@ -74,7 +76,7 @@ export function AgentDiagram() {
 
       <img src={robot} alt="" className="absolute w-[13%] -translate-x-1/2 -translate-y-1/2" style={{ left: "47%", top: top(49) }} />
       <span className="absolute text-xs @md:text-base font-semibold whitespace-nowrap" style={{ left: "54.5%", top: top(41) }}>
-        Agent IA
+        {t("Agent IA")}
       </span>
 
       {nodes.map(({ label, icon, x, y, size }) => (
@@ -85,7 +87,7 @@ export function AgentDiagram() {
         >
           <img src={icon} alt="" className="w-full h-full" />
           <span className="absolute top-full left-1/2 -translate-x-1/2 text-[11px] @md:text-sm leading-tight font-medium whitespace-nowrap">
-            {label}
+            {t(label)}
           </span>
         </div>
       ))}

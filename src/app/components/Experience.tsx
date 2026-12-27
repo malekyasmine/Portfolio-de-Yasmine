@@ -1,7 +1,9 @@
 import { motion } from "motion/react"
 import { Briefcase, GraduationCap } from "lucide-react"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 export function Experience() {
+  const { t } = useLanguage()
   const experiences = [
     {
       type: "work",
@@ -58,7 +60,7 @@ export function Experience() {
           className="mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Parcours Professionnel
+            {t("Parcours Professionnel")}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
@@ -68,7 +70,7 @@ export function Experience() {
           <div>
             <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white flex items-center gap-2">
               <Briefcase className="w-6 h-6" />
-              Expérience
+              {t("Expérience")}
             </h3>
             <div className="space-y-8">
               {experiences.map((exp, index) => (
@@ -84,25 +86,25 @@ export function Experience() {
 
                   <div className="mb-2">
                     <h4 className="text-xl font-semibold text-gray-900 dark:text-white">
-                      {exp.title}
+                      {t(exp.title)}
                     </h4>
                     <div className="text-blue-600 dark:text-blue-400 font-medium">
                       {exp.organization}
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-400 font-mono">
-                      {exp.period}
+                      {t(exp.period)}
                     </div>
                   </div>
 
                   <p className="text-gray-600 dark:text-gray-400 mb-3">
-                    {exp.description}
+                    {t(exp.description)}
                   </p>
 
                   <ul className="space-y-1 mb-4">
                     {exp.achievements.map((achievement, i) => (
                       <li key={i} className="text-sm text-gray-600 dark:text-gray-400 flex items-start">
                         <span className="text-blue-600 mr-2">▸</span>
-                        {achievement}
+                        {t(achievement)}
                       </li>
                     ))}
                   </ul>
@@ -126,7 +128,7 @@ export function Experience() {
           <div>
             <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white flex items-center gap-2">
               <GraduationCap className="w-6 h-6" />
-              Formation
+              {t("Formation")}
             </h3>
             <div className="space-y-8">
               {education.map((edu, index) => (
@@ -139,16 +141,16 @@ export function Experience() {
                   className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6"
                 >
                   <h4 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    {edu.degree}
+                    {t(edu.degree)}
                   </h4>
                   <div className="text-blue-600 dark:text-blue-400 font-medium mb-1">
-                    {edu.institution}
+                    {t(edu.institution)}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400 font-mono mb-3">
-                    {edu.period}
+                    {t(edu.period)}
                   </div>
                   <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-                    {edu.details}
+                    {t(edu.details)}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {edu.courses.map((course, i) => (

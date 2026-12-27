@@ -28,6 +28,7 @@ import tailwindcssLogo from "../../assets/tech/tailwindcss.svg"
 import tensorflowLogo from "../../assets/tech/tensorflow.svg"
 import typescriptLogo from "../../assets/tech/typescript.svg"
 import vitejsLogo from "../../assets/tech/vitejs.svg"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 type Technology = {
   name: string
@@ -118,6 +119,7 @@ const MIN_ITEMS = 14
 const SECONDS_PER_ITEM = 2.5
 
 function Marquee({ technologies }: { technologies: Technology[] }) {
+  const { t } = useLanguage()
   const copies = Math.ceil(MIN_ITEMS / technologies.length)
   // Deux moitiés identiques : la boucle reprend sans saut à mi-parcours.
   const items = Array.from({ length: copies * 2 }, () => technologies).flat()
@@ -143,7 +145,7 @@ function Marquee({ technologies }: { technologies: Technology[] }) {
                 />
               )}
               <span className="font-medium whitespace-nowrap text-gray-700 dark:text-gray-300">
-                {name}
+                {t(name)}
               </span>
             </div>
           </li>
@@ -154,6 +156,7 @@ function Marquee({ technologies }: { technologies: Technology[] }) {
 }
 
 export function Skills() {
+  const { t } = useLanguage()
   const [activeIndex, setActiveIndex] = useState(0)
   const active = filters[activeIndex]
 
@@ -174,14 +177,14 @@ export function Skills() {
           className="mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Expertise Technique
+            {t("Expertise Technique")}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600" />
         </motion.div>
 
-        <div className="mb-12" role="group" aria-label="Choisir une catégorie de technologies">
+        <div className="mb-12" role="group" aria-label={t("Choisir une catégorie de technologies")}>
           <div className="flex items-center justify-between max-w-md mx-auto">
-            <button type="button" onClick={() => move(-1)} aria-label="Catégorie précédente" className={arrowClass}>
+            <button type="button" onClick={() => move(-1)} aria-label={t("Catégorie précédente")} className={arrowClass}>
               <ChevronLeft className="w-5 h-5" />
             </button>
             <h3
@@ -194,10 +197,10 @@ export function Skills() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                {active.name}
+                {t(active.name)}
               </motion.span>
             </h3>
-            <button type="button" onClick={() => move(1)} aria-label="Catégorie suivante" className={arrowClass}>
+            <button type="button" onClick={() => move(1)} aria-label={t("Catégorie suivante")} className={arrowClass}>
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>

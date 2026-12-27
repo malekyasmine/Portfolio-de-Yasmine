@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from "motion/react"
 import { ArrowUp } from "lucide-react"
 import { useState, useEffect } from "react"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 export function ScrollToTop() {
+  const { t } = useLanguage()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function ScrollToTop() {
           className="fixed bottom-8 right-8 z-50 p-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full shadow-lg hover:shadow-xl transition-shadow"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          aria-label="Scroll to top"
+          aria-label={t("Retour en haut")}
         >
           <ArrowUp className="w-6 h-6" />
         </motion.button>

@@ -1,5 +1,6 @@
 import { Fragment } from "react"
 import { motion } from "motion/react"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 const domains = [
   {
@@ -28,11 +29,12 @@ function Separator() {
 }
 
 export function Domains() {
+  const { t } = useLanguage()
   return (
     <section
       className="py-14 px-4 bg-gradient-to-br from-blue-600 to-cyan-600 dark:from-blue-700 dark:to-cyan-700"
       id="domains"
-      aria-label="Domaines d'expertise"
+      aria-label={t("Domaines d'expertise")}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -46,10 +48,10 @@ export function Domains() {
             {index > 0 && <Separator />}
             <div className="text-center">
               <h2 className="text-2xl md:text-xl lg:text-2xl font-semibold tracking-tight text-white">
-                {title}
+                {t(title)}
               </h2>
               <p className="max-w-64 mx-auto mt-2 text-sm md:text-base leading-relaxed text-balance text-white/90">
-                {description}
+                {t(description)}
               </p>
             </div>
           </Fragment>

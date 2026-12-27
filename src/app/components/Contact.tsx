@@ -1,7 +1,9 @@
 import { motion } from "motion/react"
 import { Mail, Linkedin, Github } from "lucide-react"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 export function Contact() {
+  const { t } = useLanguage()
   const contactLinks = [
     {
       icon: Mail,
@@ -45,8 +47,7 @@ export function Contact() {
             viewport={{ once: true }}
           >
             <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed text-pretty">
-              Intéressé par une collaboration, un stage ou un projet de recherche en data science et intelligence artificielle?
-              N'hésitez pas à me contacter.
+              {t("Intéressé par une collaboration, un stage ou un projet de recherche en data science et intelligence artificielle? N'hésitez pas à me contacter.")}
             </p>
 
             <div className="grid md:grid-cols-3 gap-4 lg:gap-6">

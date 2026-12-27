@@ -1,3 +1,4 @@
+import { LanguageProvider, useLanguage } from "./i18n/LanguageProvider"
 import { ThemeProvider } from "./components/ThemeProvider"
 import { ThemeToggle } from "./components/ThemeToggle"
 import { ScrollToTop } from "./components/ScrollToTop"
@@ -14,29 +15,39 @@ import { Blog } from "./components/Blog"
 import { CTA } from "./components/CTA"
 import { Contact } from "./components/Contact"
 
+function Footer() {
+  const { t } = useLanguage()
+
+  return (
+    <footer className="py-8 text-center text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800">
+      <p className="font-mono text-sm">{t("© 2026 - Portfolio Data Science & IA")}</p>
+    </footer>
+  )
+}
+
 export default function App() {
   return (
-    <ThemeProvider>
-      <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
-        <Navigation />
-        <ThemeToggle />
-        <ScrollToTop />
-        <Hero />
-        <Domains />
-        <Experience />
-        <Skills />
-        {/* <DataVisualization /> */}
-        <Projects />
-        {/* <Publications /> */}
-        {/* <Testimonials /> */}
-        <Blog />
-        <CTA />
-        <Contact />
+    <LanguageProvider>
+      <ThemeProvider>
+        <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+          <Navigation />
+          <ThemeToggle />
+          <ScrollToTop />
+          <Hero />
+          <Domains />
+          <Experience />
+          <Skills />
+          {/* <DataVisualization /> */}
+          <Projects />
+          {/* <Publications /> */}
+          {/* <Testimonials /> */}
+          <Blog />
+          <CTA />
+          <Contact />
 
-        <footer className="py-8 text-center text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800">
-          <p className="font-mono text-sm">© 2026 - Portfolio Data Science & IA</p>
-        </footer>
-      </div>
-    </ThemeProvider>
+          <Footer />
+        </div>
+      </ThemeProvider>
+    </LanguageProvider>
   )
 }

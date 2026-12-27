@@ -1,9 +1,12 @@
 import { motion } from "motion/react"
 import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
+import { LanguageToggle } from "./LanguageToggle"
 import photo from "../../assets/profile/yasmine.webp"
+import { useLanguage } from "../i18n/LanguageProvider"
 
 export function Navigation() {
+  const { t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("")
   const [menuOpen, setMenuOpen] = useState(false)
@@ -57,7 +60,7 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 pr-20 py-4">
         <div className="flex items-center justify-between">
-          <a href="#hero" aria-label="Retour à l'accueil" className="shrink-0 -my-2.5 rounded-full">
+          <a href="#hero" aria-label={t("Retour à l'accueil")} className="shrink-0 -my-2.5 rounded-full">
             <img
               src={photo}
               alt="Yasmine Malek"
@@ -67,32 +70,36 @@ export function Navigation() {
             />
           </a>
 
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  activeSection === item.href.slice(1)
-                    ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900"
-                    : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+          <div className="flex items-center gap-2 md:gap-3">
+            <div className="hidden md:flex items-center gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    activeSection === item.href.slice(1)
+                      ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                  }`}
+                >
+                  {t(item.label)}
+                </a>
+              ))}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="md:hidden p-2 -my-1 rounded-lg text-gray-900 dark:text-white cursor-pointer"
-          >
-            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            <LanguageToggle />
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={t(menuOpen ? "Fermer le menu" : "Ouvrir le menu")}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="md:hidden p-2 -my-1 rounded-lg text-gray-900 dark:text-white cursor-pointer"
+            >
+              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -112,7 +119,7 @@ export function Navigation() {
                   : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
               }`}
             >
-              {item.label}
+              {t(item.label)}
             </a>
           ))}
         </div>
