@@ -48,19 +48,9 @@ export function CTA() {
 </motion.a>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-2 sm:gap-8 pt-8 border-t border-white/20">
-            <div className="text-center">
-              <div className="text-xl sm:text-3xl font-bold text-white mb-1">100%</div>
-              <div className="text-sm text-blue-100">Remote Ready</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl sm:text-3xl font-bold text-white mb-1">48h</div>
-              <div className="text-sm text-blue-100">{t("Temps de Réponse")}</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl sm:text-3xl font-bold text-white mb-1">AR/FR/EN</div>
-              <div className="text-sm text-blue-100">{t("Trilingue")}</div>
-            </div>
+          <div className="mt-12 pt-8 border-t border-white/20">
+            <div className="text-2xl sm:text-3xl font-bold text-white mb-1">AR / FR / EN</div>
+            <div className="text-sm text-blue-100">{t("Trilingue")}</div>
           </div>
         </motion.div>
       </div>

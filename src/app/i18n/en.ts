@@ -244,11 +244,10 @@ export const en: Record<string, string> = {
     "Looking for a passionate AI Engineer for your team or project? Let's talk about how my skills can support your goals.",
   "Me Contacter": "Contact Me",
   "Télécharger CV": "Download CV",
-  "Temps de Réponse": "Response Time",
   Trilingue: "Trilingual",
 
   // Contact et pied de page
   "Intéressé par une collaboration, un stage ou un projet de recherche en data science et intelligence artificielle? N'hésitez pas à me contacter.":
     "Interested in a collaboration, an internship or a research project in data science and artificial intelligence? Feel free to contact me.",
-  "© 2026 - Portfolio Data Science & IA": "© 2026 - Data Science & AI Portfolio",
+  "© 2026 - Portfolio AI Engineer": "© 2026 - AI Engineer Portfolio",
 }

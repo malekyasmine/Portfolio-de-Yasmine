@@ -292,7 +292,7 @@ export function Projects() {
   }
 
   return (
-    <section className="py-24 px-4 bg-gray-50 dark:bg-gray-900" id="projects">
+    <section className="pt-24 pb-12 px-4 bg-gray-50 dark:bg-gray-900" id="projects">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

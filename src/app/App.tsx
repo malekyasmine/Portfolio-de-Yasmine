@@ -20,7 +20,7 @@ function Footer() {
 
   return (
     <footer className="py-8 text-center text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800">
-      <p className="font-mono text-sm">{t("© 2026 - Portfolio Data Science & IA")}</p>
+      <p className="font-mono text-sm">{t("© 2026 - Portfolio AI Engineer")}</p>
     </footer>
   )
 }
