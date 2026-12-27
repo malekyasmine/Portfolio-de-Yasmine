@@ -236,7 +236,7 @@ export const en: Record<string, string> = {
     "Green ACS: Energy-Efficient Graph Coloring",
   "Algorithme de colonie de fourmis : 91,9 % d'énergie en moins que la version de référence, pour 1,11 % de couleurs en plus en moyenne. Travail en équipe.":
     "Ant colony algorithm: 91.9% less energy than the reference version, for 1.11% more colors on average. Team project.",
-  "25 mai 2026 (en cours)": "May 25, 2026 (in progress)",
+  "25 mai 2026": "May 25, 2026",
 
   // Appel à l'action
   "Travaillons Ensemble": "Let's Work Together",

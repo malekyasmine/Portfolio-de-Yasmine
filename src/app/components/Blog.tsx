@@ -29,7 +29,7 @@ export function Blog() {
     {
       title: "Green ACS : coloration de graphes économe en énergie",
       excerpt: "Algorithme de colonie de fourmis : 91,9 % d'énergie en moins que la version de référence, pour 1,11 % de couleurs en plus en moyenne. Travail en équipe.",
-      date: "25 mai 2026 (en cours)",
+      date: "25 mai 2026",
       readTime: "",
       category: "GCP",
       image: gcpImage,
